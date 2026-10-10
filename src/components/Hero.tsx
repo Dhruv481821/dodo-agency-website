@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroOrb } from "@/components/HeroOrb";
 import { Icon } from "@/components/Icon";
 import { siteConfig } from "@/config/site";
 
@@ -48,37 +49,9 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Decorative browser mock — purely visual */}
-        <div aria-hidden="true" className="reveal relative mx-auto w-full max-w-md lg:max-w-none" style={{ ["--delay" as string]: "200ms" }}>
-          <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-violet/30 via-transparent to-blue/30 blur-3xl" />
-          <div className="drift overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-2xl shadow-violet/20">
-            <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="ml-3 h-5 flex-1 rounded-md bg-white/5" />
-            </div>
-            <div className="space-y-5 p-6">
-              <div className="h-3 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-              <div className="space-y-2.5">
-                <div className="h-5 w-4/5 rounded-md bg-white/15" />
-                <div className="h-5 w-3/5 rounded-md bg-white/15" />
-              </div>
-              <div className="space-y-2">
-                <div className="h-2.5 w-full rounded-full bg-white/8" />
-                <div className="h-2.5 w-11/12 rounded-full bg-white/8" />
-              </div>
-              <div className="h-9 w-32 rounded-full bg-gradient-to-r from-violet to-blue" />
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-24 rounded-xl border border-line bg-white/[0.04] p-3">
-                    <div className="mb-3 h-6 w-6 rounded-lg bg-gradient-to-br from-violet/70 to-blue/70" />
-                    <div className="h-2 w-3/4 rounded-full bg-white/15" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        {/* Interactive 3D orb (decorative). Falls back to a static orb without WebGL. */}
+        <div className="reveal mx-auto w-full max-w-[21rem] sm:max-w-[28rem] lg:max-w-none" style={{ ["--delay" as string]: "200ms" }}>
+          <HeroOrb />
         </div>
       </div>
     </section>
