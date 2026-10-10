@@ -8,9 +8,10 @@ next-env.d.ts
 # environment files (keep the example only)
 .env
 .env.*
-.env.local
 !.env.example
 
 .vercel
 .DS_Store
 npm-debug.log*
+
+.env.local

@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { siteConfig } from "@/config/site";
 
+/** Self-hosted (bundled) font: no requests to third-party font servers. Licence: src/app/fonts/FONT-LICENSES.txt */
+const inter = localFont({
+  src: "./fonts/inter-variable.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
 const title = `${siteConfig.name} — Custom websites & web applications`;
-const description = `${siteConfig.tagline} Business sites, online stores, portfolios, landing pages, web apps, redesigns and ongoing maintenance.`;
+const description = `${siteConfig.tagline} Business sites, online stores, portfolios, landing pages, web apps, redesigns and ongoing maintenance, priced by custom quotation.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -23,26 +30,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05050a",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
+/**
+ * Root layout is intentionally bare (html + body). The header, footer and skip link live in
+ * `(site)/layout.tsx` so that the 404 page can render on its own, as designed.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black"
-        >
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-      </body>
+    <html lang="en" className={inter.variable}>
+      <body>{children}</body>
     </html>
   );
 }

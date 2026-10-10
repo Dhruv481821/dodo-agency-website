@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
+import { Icon, type IconName } from "@/components/Icon";
+import { WhatsAppActions } from "@/components/WhatsAppActions";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: `Start a project with ${siteConfig.name}. Send your requirements through the inquiry form, or message on WhatsApp or email.`,
+  alternates: { canonical: "/contact" },
+};
+
+const reassurance: readonly { icon: IconName; title: string; text: string }[] = [
+  { icon: "bolt", title: "I reply as soon as I can", text: "No automatic replies or fixed response times." },
+  { icon: "users", title: "Direct communication", text: "You talk to the developer building your site." },
+  { icon: "lock", title: "No commitment", text: "Sending an inquiry only starts a conversation." },
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      <section className="page-bg relative overflow-hidden">
+        <div className="container-x grid gap-10 pb-14 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-20">
+          <div className="min-w-0 lg:col-span-5">
+            <p className="eyebrow reveal">Contact</p>
+            <h1 className="display reveal mt-5 text-[clamp(2.5rem,5.6vw,4.2rem)]" style={{ "--d": "60ms" } as React.CSSProperties}>
+              Let&rsquo;s build <span className="accent">something great.</span>
+            </h1>
+            <p className="lede reveal mt-6" style={{ "--d": "120ms" } as React.CSSProperties}>
+              Tell me about your project. You can also reach me directly on WhatsApp or by email.
+            </p>
+            <div className="reveal mt-8" style={{ "--d": "180ms" } as React.CSSProperties}>
+              <WhatsAppActions />
+            </div>
+          </div>
+
+          <div id="inquiry" className="min-w-0 scroll-mt-24 lg:col-span-7">
+            <div className="card reveal p-5 sm:p-8" style={{ "--d": "140ms" } as React.CSSProperties}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-xl font-bold tracking-tight">Project inquiry</h2>
+                <p className="text-xs text-muted">
+                  <span aria-hidden="true" className="text-accent">
+                    *{" "}
+                  </span>
+                  Required
+                </p>
+              </div>
+              <div className="mt-6">
+                <ContactForm />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="What to expect" className="container-x pb-16 sm:pb-20">
+        <ul className="grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
+          {reassurance.map((item) => (
+            <li key={item.title} className="flex gap-4">
+              <span className="icon-tile">
+                <Icon name={item.icon} className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block font-semibold text-fg">{item.title}</span>
+                <span className="mt-0.5 block text-sm text-muted">{item.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

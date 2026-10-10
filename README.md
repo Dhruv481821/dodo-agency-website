@@ -4,12 +4,27 @@ Next.js 16 (App Router) + TypeScript + Tailwind CSS 4, with a Supabase (Postgres
 Deployed on Vercel. Brand name and contact details are configured with environment variables only.
 
 ## What is real and what is not
-- **Inquiry form → saved in a Supabase database.** The form only shows success after the database confirms the save.
-  If the database fails, is unconfigured, or rate limits you, it shows an error instead.
+- **Inquiry form → saved in a Supabase database.** The visitor is redirected to `/thank-you` only after the API confirms the save
+  (and the browser could store a short-lived success flag). If the database fails, is unconfigured, or rate limits you, an error is shown
+  instead. Visiting `/thank-you` directly never claims an inquiry was sent.
 - **WhatsApp** → "Continue on WhatsApp" opens a `wa.me` link with a draft message. It does **not** save anything and nothing is sent until you press Send in WhatsApp.
 - **Email** → a plain `mailto:` link. No server-side email is sent (possible later enhancement).
-- Portfolio items are labelled **concept projects**. There are no clients, testimonials, prices or statistics.
+- **Work** shows the studio's own projects with real screenshots (captured from local builds) inside CSS device frames. Each screenshot has a provenance caption. There are no clients, testimonials, prices or statistics. Source links appear only for verified repositories (`src/config/projects.ts`).
+- **"Request a call"** opens WhatsApp with a prefilled message. There is no call-booking system.
 - No analytics or tracking.
+
+## Routes and design
+| Route | Purpose |
+|---|---|
+| `/` | Home: hero, selected work, studio, how it works, FAQ |
+| `/work` | The three projects in full |
+| `/contact` | Inquiry form + WhatsApp / call request / email |
+| `/thank-you` | Shown after a confirmed save (`noindex`, not in the sitemap) |
+| `/privacy`, `/terms` | Summary cards plus the full text |
+| 404 | Minimal robot + "404" page, outside the site layout (no header or footer) |
+
+Light theme: tokens live in `src/app/globals.css` (`@theme`). Font: Inter, bundled in `src/app/fonts` (no third-party requests).
+Pages are in the `(site)` route group so the 404 page can render without the header and footer.
 
 ## Local setup (Windows, beginner friendly)
 1. Install Node.js LTS from https://nodejs.org (accept defaults). Open **PowerShell** in this folder.
@@ -22,6 +37,7 @@ Deployed on Vercel. Brand name and contact details are configured with environme
 |---|---|---|
 | `NEXT_PUBLIC_SITE_NAME` | yes | Agency name shown everywhere |
 | `NEXT_PUBLIC_SITE_TAGLINE` | yes | Short description (optional) |
+| `NEXT_PUBLIC_OWNER_NAME` | yes | Optional. Shown as "run by …" on the home and legal pages; hidden when empty |
 | `NEXT_PUBLIC_SITE_URL` | yes | Final site URL, for SEO/share metadata |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | yes | Shows the email link when set |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | yes | Digits with country code; shows WhatsApp buttons when set |

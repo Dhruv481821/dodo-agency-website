@@ -1,20 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Wordmark } from "@/components/ui/Wordmark";
+import { navItems, primaryCta } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
-
-const links = [
-  { href: "/#services", label: "Services" },
-  { href: "/#work", label: "Work" },
-  { href: "/#process", label: "Process" },
-  { href: "/#about", label: "About" },
-  { href: "/#faq", label: "FAQ" },
-];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -26,35 +23,36 @@ export function Header() {
   }, [open]);
 
   const close = () => setOpen(false);
+  /** Only real routes get an active state; `/#section` links are in-page jumps. */
+  const isActive = (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/75 backdrop-blur-xl">
-      <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white" onClick={close}>
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet to-blue text-sm font-extrabold"
-          >
-            {siteConfig.name.charAt(0).toUpperCase()}
-          </span>
-          {siteConfig.name}
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-xl">
+      <div className="container-x flex h-16 items-center justify-between gap-6">
+        <Link href="/" onClick={close} aria-label={`${siteConfig.name} home`}>
+          <Wordmark />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-muted transition-colors hover:text-white">
-              {link.label}
+        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`relative py-1 text-sm font-medium transition-colors hover:text-accent ${isActive(item.href) ? "text-fg after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-accent" : "text-fg/80"}`}
+            >
+              {item.label}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/#contact" className="btn-primary hidden !min-h-10 !px-5 !py-2 sm:inline-flex">
-            Start a project
-          </Link>
+          <ButtonLink href={primaryCta.href} className="hidden !min-h-10 !px-5 !text-[0.85rem] sm:inline-flex">
+            {primaryCta.label}
+          </ButtonLink>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-white md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-white text-fg md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -65,21 +63,23 @@ export function Header() {
         </div>
       </div>
 
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-line bg-ink/95 md:hidden">
-        <div className="container-x flex flex-col gap-1 py-4">
-          {links.map((link) => (
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-line bg-white md:hidden">
+        <div className="container-x flex flex-col py-2">
+          {navItems.map((item) => (
             <Link
-              key={link.href}
-              href={link.href}
+              key={item.href}
+              href={item.href}
               onClick={close}
-              className="rounded-lg px-3 py-3 text-base font-medium text-slate-200 hover:bg-white/5"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className="flex items-center justify-between border-b border-line py-4 text-lg font-semibold text-fg"
             >
-              {link.label}
+              {item.label}
+              <Icon name="arrow" className="h-4 w-4 text-muted" />
             </Link>
           ))}
-          <Link href="/#contact" onClick={close} className="btn-primary mt-2">
-            Start a project
-          </Link>
+          <ButtonLink href={primaryCta.href} onClick={close} className="my-5">
+            {primaryCta.label}
+          </ButtonLink>
         </div>
       </nav>
     </header>

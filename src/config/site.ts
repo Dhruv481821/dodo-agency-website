@@ -26,6 +26,8 @@ const socialCandidates = [
 
 export const siteConfig = {
   name: clean(process.env.NEXT_PUBLIC_SITE_NAME) || "Dodo",
+  /** Optional. Shown on the About and legal pages only when set. */
+  ownerName: clean(process.env.NEXT_PUBLIC_OWNER_NAME),
   tagline:
     clean(process.env.NEXT_PUBLIC_SITE_TAGLINE) ||
     "Custom websites and web applications for growing businesses.",

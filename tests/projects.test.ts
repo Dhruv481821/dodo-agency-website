@@ -1,0 +1,47 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { projects } from "@/config/projects";
+
+const publicDir = path.resolve(__dirname, "..", "public");
+
+describe("selected work", () => {
+  it("shows exactly the three verified projects, in order", () => {
+    expect(projects.map((project) => project.slug)).toEqual(["devtrack-ai", "ssl-monitor", "personal-portfolio"]);
+  });
+
+  it("does not include projects that are not ready (ULTRON)", () => {
+    expect(JSON.stringify(projects).toLowerCase()).not.toContain("ultron");
+  });
+
+  it("links only to the owner's GitHub repositories over https", () => {
+    for (const project of projects) {
+      // repoUrl is optional: it is omitted rather than guessed when a repository is not verified.
+      if (project.repoUrl !== undefined) {
+        expect(project.repoUrl).toMatch(/^https:\/\/github\.com\/Dhruv481821\/[A-Za-z0-9._-]+$/);
+      }
+    }
+  });
+
+  it("uses screenshot files that exist and carry an honest provenance note", () => {
+    for (const project of projects) {
+      expect(existsSync(path.join(publicDir, project.image.src)), project.image.src).toBe(true);
+      expect(project.imageNote.toLowerCase()).toContain("screenshot");
+      expect(project.image.alt.length).toBeGreaterThan(40);
+    }
+  });
+
+  it("makes no unverifiable metric, award or client claims", () => {
+    const text = JSON.stringify(projects).toLowerCase();
+    for (const banned of ["award", "testimonial", "trusted by", "% ", "customers", "revenue", "clients served", "5-star"]) {
+      expect(text, `contains "${banned}"`).not.toContain(banned);
+    }
+  });
+
+  it("gives every project at least three concrete facts and a stack", () => {
+    for (const project of projects) {
+      expect(project.facts.length).toBeGreaterThanOrEqual(3);
+      expect(project.stack.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+});
