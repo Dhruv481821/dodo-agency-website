@@ -17,7 +17,10 @@ export function ProjectCard({ project }: { project: Project }) {
           </h3>
           <Icon name="external" className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" />
         </div>
-        <p className="mt-1 text-sm font-medium text-accent">{project.status}</p>
+        <div className="mt-1.5 flex flex-wrap items-center gap-2">
+          <span className="tag !text-[0.7rem]">{project.category}</span>
+          <p className="text-xs font-medium text-accent">{project.status}</p>
+        </div>
         <p className="mt-2 text-sm text-muted">{project.summary}</p>
         <p className="mt-auto pt-4 text-xs text-muted">{project.imageNote}</p>
       </div>

@@ -36,6 +36,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.name,
+  description,
+  url: siteConfig.url,
+  founder: {
+    "@type": "Person",
+    name: siteConfig.ownerName,
+  },
+  sameAs: siteConfig.social.map((item) => item.url),
+};
+
 /**
  * Root layout is intentionally bare (html + body). The header, footer and skip link live in
  * `(site)/layout.tsx` so that the 404 page can render on its own, as designed.
@@ -43,7 +56,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {children}
+      </body>
     </html>
   );
 }

@@ -53,9 +53,8 @@ describe("navigation", () => {
     }
   });
 
-  it("has no Services section, link or component", () => {
-    expect(navItems.map((item) => item.label.toLowerCase())).not.toContain("services");
-    expect(allText).not.toMatch(/\/#services|id="services"|href="#services"/);
-    expect(existsSync(path.join(root, "src", "components", "Services.tsx"))).toBe(false);
+  it("links Services to the rendered #services section", () => {
+    expect(navItems.map((item) => item.label.toLowerCase())).toContain("services");
+    expect(allText).toMatch(/id="services"/);
   });
 });

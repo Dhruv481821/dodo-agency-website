@@ -18,16 +18,22 @@ function resolveSiteUrl(value: string | undefined): string {
 }
 
 const socialCandidates = [
-  { label: "LinkedIn", url: clean(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN) },
-  { label: "GitHub", url: clean(process.env.NEXT_PUBLIC_SOCIAL_GITHUB) },
+  {
+    label: "LinkedIn",
+    url: clean(process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN) || "https://www.linkedin.com/in/dhurv-sharma-sd/",
+  },
+  {
+    label: "GitHub",
+    url: clean(process.env.NEXT_PUBLIC_SOCIAL_GITHUB) || "https://github.com/Dhruv481821",
+  },
   { label: "Instagram", url: clean(process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM) },
   { label: "X", url: clean(process.env.NEXT_PUBLIC_SOCIAL_X) },
 ];
 
 export const siteConfig = {
   name: clean(process.env.NEXT_PUBLIC_SITE_NAME) || "Dodo",
-  /** Optional. Shown on the About and legal pages only when set. */
-  ownerName: clean(process.env.NEXT_PUBLIC_OWNER_NAME),
+  /** Shown on the Studio and legal pages. */
+  ownerName: clean(process.env.NEXT_PUBLIC_OWNER_NAME) || "Dhruv Sharma",
   tagline:
     clean(process.env.NEXT_PUBLIC_SITE_TAGLINE) ||
     "Custom websites and web applications for growing businesses.",

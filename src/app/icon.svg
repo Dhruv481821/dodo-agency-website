@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="16" fill="#0a1124"/>
-  <circle cx="32" cy="32" r="14" fill="#ffffff"/>
-  <circle cx="46" cy="46" r="7" fill="#1f5cff"/>
+  <!-- Tail feather accents (digital craft) -->
+  <path d="M12 36L19 32L17 40L10 42Z" fill="#1f5cff"/>
+  <!-- Geometric Dodo body (D-form) -->
+  <path d="M18 44C18 30 28 24 38 28C43 30 46 35 44 41C42 46 35 49 24 49H18V44Z" fill="#ffffff"/>
+  <!-- Neck and head -->
+  <circle cx="35" cy="21" r="8.5" fill="#ffffff"/>
+  <!-- Electric-blue hooked Dodo beak -->
+  <path d="M41.5 16.5L53 19.5C54.2 21.5 52.5 24.5 48.5 24.2L41.5 22.5Z" fill="#1f5cff"/>
+  <!-- Eye -->
+  <circle cx="37.5" cy="19.5" r="2" fill="#0a1124"/>
 </svg>

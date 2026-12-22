@@ -1,7 +1,9 @@
 import { FaqSection } from "@/components/home/FaqSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { ServicesSection } from "@/components/home/ServicesSection";
 import { StudioSection } from "@/components/home/StudioSection";
+import { TechStackSection } from "@/components/home/TechStackSection";
 import { WorkPreview } from "@/components/home/WorkPreview";
 import { whatsappLinks } from "@/components/WhatsAppActions";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -13,8 +15,10 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <ServicesSection />
       <WorkPreview />
       <StudioSection />
+      <TechStackSection />
       <HowItWorks />
       <FaqSection />
       <div className="pt-14 sm:pt-20">

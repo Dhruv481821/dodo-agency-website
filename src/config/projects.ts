@@ -4,6 +4,8 @@
  * Screenshots were captured from local builds of the real applications (see `imageNote`).
  */
 
+export type ProjectCategory = "Web Apps" | "AI & Tools" | "Interactive & UI";
+
 export interface ProjectImage {
   /** Path under /public. */
   readonly src: string;
@@ -13,10 +15,21 @@ export interface ProjectImage {
 }
 
 export interface Project {
-  readonly slug: "devtrack-ai" | "ssl-monitor" | "personal-portfolio";
+  readonly slug:
+    | "devtrack-ai"
+    | "ssl-monitor"
+    | "dresher"
+    | "skillforge-ai"
+    | "aether-wallpapers"
+    | "personal-portfolio"
+    | "internship-tracker"
+    | "apex-sundown";
   readonly index: string;
   readonly title: string;
+  readonly category: ProjectCategory;
   readonly kind: string;
+  /** Whether to highlight on the home page preview grid. */
+  readonly featured: boolean;
   /** One-line description for compact cards. */
   readonly summary: string;
   readonly status: string;
@@ -30,12 +43,21 @@ export interface Project {
   readonly imageNote: string;
 }
 
+export const projectCategories: readonly ("All" | ProjectCategory)[] = [
+  "All",
+  "Web Apps",
+  "AI & Tools",
+  "Interactive & UI",
+];
+
 export const projects: readonly Project[] = [
   {
     slug: "devtrack-ai",
     index: "01",
     title: "DevTrack AI",
+    category: "AI & Tools",
     kind: "Full-stack web application",
+    featured: true,
     summary: "GitHub activity, practice, résumés and job applications in one place, so AI can reason across them.",
     status: "Early development",
     pitch:
@@ -60,7 +82,9 @@ export const projects: readonly Project[] = [
     slug: "ssl-monitor",
     index: "02",
     title: "SSL Monitor",
+    category: "Web Apps",
     kind: "Monitoring service with API, dashboard and MCP server",
+    featured: true,
     summary: "Checks domains on a schedule, tracks certificate expiry and history, and alerts by webhook or email.",
     status: "In development",
     pitch:
@@ -82,10 +106,90 @@ export const projects: readonly Project[] = [
     imageNote: "Screenshot · local build, sign-in screen",
   },
   {
-    slug: "personal-portfolio",
+    slug: "dresher",
     index: "03",
+    title: "Dresher",
+    category: "AI & Tools",
+    kind: "AI wardrobe & outfit planner",
+    featured: true,
+    summary: "Scans garments in-browser with ONNX models, removes backgrounds, and ranks outfit combinations by occasion.",
+    status: "Hosted build & Android",
+    pitch:
+      "An offline-capable wardrobe stylist that scans clothing photos, extracts transparent garment cutouts with U2NetP and CLIP, and suggests outfits by occasion, season and colour balance.",
+    facts: [
+      "Runs background removal (U2NetP) and zero-shot garment/occasion classification (CLIP) locally via ONNX Runtime Web or Python.",
+      "Stores garment photos, tags and saved looks in IndexedDB with optional password-encrypted local profiles.",
+      "Supports women's and men's wardrobes, accessories, travel packing checklists and shuffle-based styling.",
+      "Includes a companion native Android build using native ONNX inference.",
+    ],
+    stack: ["React", "TypeScript", "Vite", "ONNX Runtime Web", "Python", "IndexedDB"],
+    repoUrl: "https://github.com/Dhruv481821/dresher",
+    image: {
+      src: "/work/dresher.png",
+      width: 1600,
+      height: 1000,
+      alt: "Dresher AI wardrobe web app showing outfit recommendation cards, garment category filters, occasion selectors, and AI Scan controls.",
+    },
+    imageNote: "Screenshot · local production build",
+  },
+  {
+    slug: "skillforge-ai",
+    index: "04",
+    title: "SkillForge AI",
+    category: "AI & Tools",
+    kind: "Full-stack assessment platform",
+    featured: true,
+    summary: "Skill quizzes, timed JavaScript coding practice, and local AI interview feedback for students.",
+    status: "Source available",
+    pitch:
+      "A full-stack assessment platform where students take randomized technical and communication quizzes, solve timed JavaScript problems against test cases, and receive structured interview feedback from a local Ollama model.",
+    facts: [
+      "Account system with hashed passwords, expiring sessions, login attempt rate limiting, and admin question management.",
+      "Personal dashboard tracking latest, average, and best scores across past quiz attempts.",
+      "Timed JavaScript coding workspace evaluated against test cases, plus AI interview scoring via local Ollama (qwen2.5).",
+    ],
+    stack: ["HTML/CSS", "JavaScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Ollama"],
+    repoUrl: "https://github.com/Dhruv481821/SkillForge-AI",
+    image: {
+      src: "/work/skillforge-ai.jpg",
+      width: 800,
+      height: 509,
+      alt: "SkillForge AI student dashboard displaying recent quiz scores, performance summary cards, and navigation to skill tests and coding practice.",
+    },
+    imageNote: "Screenshot · local app dashboard",
+  },
+  {
+    slug: "aether-wallpapers",
+    index: "05",
+    title: "Aether Wallpapers",
+    category: "Interactive & UI",
+    kind: "Interactive visual effects web app",
+    featured: true,
+    summary: "Live-rendered canvas and WebGL-style living wallpapers plus AMOLED static collections in the browser.",
+    status: "Web MVP built",
+    pitch:
+      "A futuristic living-wallpaper showcase where every animated effect — from Nebula Drift and Liquid Chrome to Neon Grid — renders live in the browser without heavy video files.",
+    facts: [
+      "Includes 13 live-rendered canvas/CSS effects across six categories alongside 10 pure-black AMOLED/AOD static wallpapers.",
+      "Discovery page with live search, category/type filters, sorting, and aspect-ratio previews (9:16 to 9:22).",
+      "Persistent favourites, unlocked effects, and plan state stored in localStorage behind clean service interfaces.",
+    ],
+    stack: ["React 18", "TypeScript", "Vite 5", "React Router 6", "Tailwind CSS 3", "HTML5 Canvas"],
+    image: {
+      src: "/work/aether-wallpapers.png",
+      width: 1600,
+      height: 1000,
+      alt: "Aether Wallpapers homepage featuring a live animated dark-mode hero canvas, category navigation, and featured living wallpaper previews.",
+    },
+    imageNote: "Screenshot · local production build",
+  },
+  {
+    slug: "personal-portfolio",
+    index: "06",
     title: "Personal Portfolio",
+    category: "Interactive & UI",
     kind: "Front-end website",
+    featured: true,
     summary: "An interactive developer portfolio with a command palette and an in-browser SQL playground.",
     status: "Source available",
     pitch:
@@ -105,5 +209,56 @@ export const projects: readonly Project[] = [
       alt: "Personal portfolio home section: a navigation bar, the headline “I build things from the database up.”, short introduction, two buttons and an animated database-schema background.",
     },
     imageNote: "Screenshot · production build, home section",
+  },
+  {
+    slug: "internship-tracker",
+    index: "07",
+    title: "Internship Tracker",
+    category: "Web Apps",
+    kind: "Full-stack tracking tool",
+    featured: false,
+    summary: "Tracks job and internship applications across pipeline stages with a zero-framework Java REST API and MySQL.",
+    status: "Source available",
+    pitch:
+      "Built to replace scattered notes during internship applications — tracks company, role, pipeline stage, follow-up deadlines and live interview rates.",
+    facts: [
+      "Tracks applications from Applied and OA/Test through Interview, Offer, Rejected or Ghosted.",
+      "Highlights overdue follow-ups automatically and computes live total, interview and offer rates.",
+      "Hand-rolled Java REST API using com.sun.net.httpserver backed by MySQL over JDBC.",
+    ],
+    stack: ["HTML/CSS", "JavaScript", "Java", "MySQL", "JDBC"],
+    repoUrl: "https://github.com/Dhruv481821/internship-tracker",
+    image: {
+      src: "/work/internship-tracker.png",
+      width: 1600,
+      height: 1000,
+      alt: "Internship Application Tracker interface with summary stat cards, add-application form, and pipeline status table.",
+    },
+    imageNote: "Screenshot · local frontend build",
+  },
+  {
+    slug: "apex-sundown",
+    index: "08",
+    title: "Apex Sundown",
+    category: "Interactive & UI",
+    kind: "3D WebGL & Android racing game",
+    featured: false,
+    summary: "Browser and Android 3D racing game with drift mechanics, nitro boost, traffic and procedural Web Audio.",
+    status: "Playable build (v0.22)",
+    pitch:
+      "A self-contained 3D WebGL racing game runnable directly in desktop browsers or as a signed Android APK, featuring multiple circuits, weather conditions and synthesized engine audio.",
+    facts: [
+      "Supports rain, snow and night circuits with traffic, drift recovery, and nitro boost physics.",
+      "Procedural Web Audio engine, nitro and tyre-skid sound effects with live audio testing controls.",
+      "Adaptive resolution, mirror toggles, and live FPS / frame-interval telemetry for mobile GPU tuning.",
+    ],
+    stack: ["HTML5", "WebGL", "JavaScript", "Web Audio API", "Android WebView"],
+    image: {
+      src: "/work/apex-sundown.png",
+      width: 1600,
+      height: 1000,
+      alt: "Apex Sundown 3D racing game start screen with circuit selection, graphics settings, and WebGL canvas backdrop.",
+    },
+    imageNote: "Screenshot · local playable build",
   },
 ];

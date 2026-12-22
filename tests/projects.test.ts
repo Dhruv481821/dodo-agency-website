@@ -6,8 +6,17 @@ import { projects } from "@/config/projects";
 const publicDir = path.resolve(__dirname, "..", "public");
 
 describe("selected work", () => {
-  it("shows exactly the three verified projects, in order", () => {
-    expect(projects.map((project) => project.slug)).toEqual(["devtrack-ai", "ssl-monitor", "personal-portfolio"]);
+  it("shows the verified personal and studio projects, in order", () => {
+    expect(projects.map((project) => project.slug)).toEqual([
+      "devtrack-ai",
+      "ssl-monitor",
+      "dresher",
+      "skillforge-ai",
+      "aether-wallpapers",
+      "personal-portfolio",
+      "internship-tracker",
+      "apex-sundown",
+    ]);
   });
 
   it("does not include projects that are not ready (ULTRON)", () => {
