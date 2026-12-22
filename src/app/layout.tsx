@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { WebVitals } from "@/components/WebVitals";
 import { siteConfig } from "@/config/site";
 
 /** Self-hosted (bundled) font: no requests to third-party font servers. Licence: src/app/fonts/FONT-LICENSES.txt */
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <WebVitals />
         {children}
       </body>
     </html>

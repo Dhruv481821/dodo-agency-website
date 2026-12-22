@@ -42,6 +42,8 @@ export const siteConfig = {
     email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
     /** Digits only, including country code. Empty string means "not configured". */
     whatsappNumber: clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
+    /** Optional Cal.com / Calendly https:// URL for scheduling a discovery call. */
+    bookingUrl: clean(process.env.NEXT_PUBLIC_BOOKING_URL),
   },
   social: socialCandidates.filter((item) => /^https:\/\//i.test(item.url)),
 } as const;

@@ -19,6 +19,7 @@ export interface Project {
     | "devtrack-ai"
     | "ssl-monitor"
     | "dresher"
+    | "leadhunter"
     | "skillforge-ai"
     | "aether-wallpapers"
     | "personal-portfolio"
@@ -34,10 +35,13 @@ export interface Project {
   readonly summary: string;
   readonly status: string;
   readonly pitch: string;
+  readonly architecture: string;
   readonly facts: readonly string[];
   readonly stack: readonly string[];
   /** Only set when the repository was verified to exist. Omit rather than guess. */
   readonly repoUrl?: string;
+  /** Optional verified live deployment URL. */
+  readonly liveUrl?: string;
   readonly image: ProjectImage;
   /** Honest provenance label shown under the screenshot. */
   readonly imageNote: string;
@@ -62,6 +66,8 @@ export const projects: readonly Project[] = [
     status: "Early development",
     pitch:
       "A developer operating system that brings GitHub activity, DSA practice, notes, résumés and job applications into one place — so AI can reason across them instead of in isolation.",
+    architecture:
+      "Modular monolith built on Java 21 and Spring Boot 3 with PostgreSQL persistence, React 19 + TypeScript frontend, and an in-process event bus enforcing strict module boundaries.",
     facts: [
       "Foundation in place: email and Google sign-in, refresh-token rotation with reuse detection, dashboard shell, profile and settings.",
       "Modular monolith on Java 21 and Spring Boot 3, with module boundaries enforced through an in-process event bus.",
@@ -89,6 +95,8 @@ export const projects: readonly Project[] = [
     status: "In development",
     pitch:
       "Know before certificates fail. Add your domains once; SSL Monitor checks them on a schedule, tracks expiry and history, and alerts you by webhook or email.",
+    architecture:
+      "Shared domain core powering a Fastify REST API, React + WebGL dashboard, scheduled TLS/DNS worker, PostgreSQL (Neon), and an authenticated 9-tool MCP server.",
     facts: [
       "Authenticated dashboard with domain details, certificate information, check history, alert filtering and notification settings.",
       "An interactive 3D Earth view with day/night lighting, a reduced-motion mode and a fallback when WebGL is unavailable.",
@@ -116,6 +124,8 @@ export const projects: readonly Project[] = [
     status: "Hosted build & Android",
     pitch:
       "An offline-capable wardrobe stylist that scans clothing photos, extracts transparent garment cutouts with U2NetP and CLIP, and suggests outfits by occasion, season and colour balance.",
+    architecture:
+      "Client-first React + TypeScript app running U2NetP and CLIP via ONNX Runtime Web (or local Python stylist service), with IndexedDB storage and a native Android build.",
     facts: [
       "Runs background removal (U2NetP) and zero-shot garment/occasion classification (CLIP) locally via ONNX Runtime Web or Python.",
       "Stores garment photos, tags and saved looks in IndexedDB with optional password-encrypted local profiles.",
@@ -125,7 +135,7 @@ export const projects: readonly Project[] = [
     stack: ["React", "TypeScript", "Vite", "ONNX Runtime Web", "Python", "IndexedDB"],
     repoUrl: "https://github.com/Dhruv481821/dresher",
     image: {
-      src: "/work/dresher.png",
+      src: "/work/dresher.webp",
       width: 1600,
       height: 1000,
       alt: "Dresher AI wardrobe web app showing outfit recommendation cards, garment category filters, occasion selectors, and AI Scan controls.",
@@ -133,8 +143,35 @@ export const projects: readonly Project[] = [
     imageNote: "Screenshot · local production build",
   },
   {
-    slug: "skillforge-ai",
+    slug: "leadhunter",
     index: "04",
+    title: "LeadHunter",
+    category: "AI & Tools",
+    kind: "Local-first AI sales & outreach workspace",
+    featured: false,
+    summary: "Discovers, scores, and enriches leads locally with SQLite persistence and Ollama-powered outreach drafts.",
+    status: "Local build",
+    pitch:
+      "A Next.js sales intelligence workspace that organizes lead discovery, enrichment, scoring, and follow-up outreach in a local SQLite database with optional local LLM drafting.",
+    architecture:
+      "Next.js App Router with SQLite (better-sqlite3 in WAL mode), Zod-validated API routes, and local Ollama integration for lead qualification and message generation.",
+    facts: [
+      "Multi-stage pipeline covering Discover, Leads, Outreach, Follow-ups, and Settings views.",
+      "Local SQLite database with structured scoring, enrichment, and sales-intelligence modules.",
+      "Integrates local Ollama inference for AI lead qualification and tailored outreach copy.",
+    ],
+    stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "SQLite", "Zod", "Ollama"],
+    image: {
+      src: "/work/leadhunter.webp",
+      width: 1600,
+      height: 1000,
+      alt: "LeadHunter Next.js dashboard showing lead discovery, qualification scoring cards, and outreach pipeline navigation.",
+    },
+    imageNote: "Screenshot · local production build",
+  },
+  {
+    slug: "skillforge-ai",
+    index: "05",
     title: "SkillForge AI",
     category: "AI & Tools",
     kind: "Full-stack assessment platform",
@@ -143,6 +180,8 @@ export const projects: readonly Project[] = [
     status: "Source available",
     pitch:
       "A full-stack assessment platform where students take randomized technical and communication quizzes, solve timed JavaScript problems against test cases, and receive structured interview feedback from a local Ollama model.",
+    architecture:
+      "Express + MongoDB backend with session-based auth, rate-limited login, and local Ollama (qwen2.5) evaluation paired with a Tailwind CSS frontend.",
     facts: [
       "Account system with hashed passwords, expiring sessions, login attempt rate limiting, and admin question management.",
       "Personal dashboard tracking latest, average, and best scores across past quiz attempts.",
@@ -151,7 +190,7 @@ export const projects: readonly Project[] = [
     stack: ["HTML/CSS", "JavaScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Ollama"],
     repoUrl: "https://github.com/Dhruv481821/SkillForge-AI",
     image: {
-      src: "/work/skillforge-ai.jpg",
+      src: "/work/skillforge-ai.webp",
       width: 800,
       height: 509,
       alt: "SkillForge AI student dashboard displaying recent quiz scores, performance summary cards, and navigation to skill tests and coding practice.",
@@ -160,7 +199,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "aether-wallpapers",
-    index: "05",
+    index: "06",
     title: "Aether Wallpapers",
     category: "Interactive & UI",
     kind: "Interactive visual effects web app",
@@ -169,6 +208,8 @@ export const projects: readonly Project[] = [
     status: "Web MVP built",
     pitch:
       "A futuristic living-wallpaper showcase where every animated effect — from Nebula Drift and Liquid Chrome to Neon Grid — renders live in the browser without heavy video files.",
+    architecture:
+      "Vite 5 + React 18 + React Router 6 SPA with custom HTML5 Canvas and CSS shader-style compositors, localStorage state, and pre-generated AMOLED assets.",
     facts: [
       "Includes 13 live-rendered canvas/CSS effects across six categories alongside 10 pure-black AMOLED/AOD static wallpapers.",
       "Discovery page with live search, category/type filters, sorting, and aspect-ratio previews (9:16 to 9:22).",
@@ -176,7 +217,7 @@ export const projects: readonly Project[] = [
     ],
     stack: ["React 18", "TypeScript", "Vite 5", "React Router 6", "Tailwind CSS 3", "HTML5 Canvas"],
     image: {
-      src: "/work/aether-wallpapers.png",
+      src: "/work/aether-wallpapers.webp",
       width: 1600,
       height: 1000,
       alt: "Aether Wallpapers homepage featuring a live animated dark-mode hero canvas, category navigation, and featured living wallpaper previews.",
@@ -185,7 +226,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "personal-portfolio",
-    index: "06",
+    index: "07",
     title: "Personal Portfolio",
     category: "Interactive & UI",
     kind: "Front-end website",
@@ -194,6 +235,8 @@ export const projects: readonly Project[] = [
     status: "Source available",
     pitch:
       "A dark, interactive developer portfolio with a database-schema animated background, a command palette and an in-browser SQL playground for querying the projects.",
+    architecture:
+      "Code-split React 19 + TypeScript + Tailwind CSS v4 single-page experience with Framer Motion animations and an in-browser SQL query engine.",
     facts: [
       "React 19, TypeScript, Vite and Tailwind CSS v4, with Framer Motion for scroll and hover interactions.",
       "A ⌘K / Ctrl+K command palette, a dark and light theme toggle, and a playground that queries the project data with SQL.",
@@ -212,7 +255,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "internship-tracker",
-    index: "07",
+    index: "08",
     title: "Internship Tracker",
     category: "Web Apps",
     kind: "Full-stack tracking tool",
@@ -221,6 +264,8 @@ export const projects: readonly Project[] = [
     status: "Source available",
     pitch:
       "Built to replace scattered notes during internship applications — tracks company, role, pipeline stage, follow-up deadlines and live interview rates.",
+    architecture:
+      "Zero-framework Java HTTP server (`com.sun.net.httpserver`) connected to MySQL via JDBC, paired with a lightweight vanilla JS fetch frontend.",
     facts: [
       "Tracks applications from Applied and OA/Test through Interview, Offer, Rejected or Ghosted.",
       "Highlights overdue follow-ups automatically and computes live total, interview and offer rates.",
@@ -229,7 +274,7 @@ export const projects: readonly Project[] = [
     stack: ["HTML/CSS", "JavaScript", "Java", "MySQL", "JDBC"],
     repoUrl: "https://github.com/Dhruv481821/internship-tracker",
     image: {
-      src: "/work/internship-tracker.png",
+      src: "/work/internship-tracker.webp",
       width: 1600,
       height: 1000,
       alt: "Internship Application Tracker interface with summary stat cards, add-application form, and pipeline status table.",
@@ -238,7 +283,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "apex-sundown",
-    index: "08",
+    index: "09",
     title: "Apex Sundown",
     category: "Interactive & UI",
     kind: "3D WebGL & Android racing game",
@@ -247,6 +292,8 @@ export const projects: readonly Project[] = [
     status: "Playable build (v0.22)",
     pitch:
       "A self-contained 3D WebGL racing game runnable directly in desktop browsers or as a signed Android APK, featuring multiple circuits, weather conditions and synthesized engine audio.",
+    architecture:
+      "Single-bundle WebGL + Web Audio engine packaged for desktop browsers and Android WebView with adaptive resolution and live frame-interval telemetry.",
     facts: [
       "Supports rain, snow and night circuits with traffic, drift recovery, and nitro boost physics.",
       "Procedural Web Audio engine, nitro and tyre-skid sound effects with live audio testing controls.",
@@ -254,7 +301,7 @@ export const projects: readonly Project[] = [
     ],
     stack: ["HTML5", "WebGL", "JavaScript", "Web Audio API", "Android WebView"],
     image: {
-      src: "/work/apex-sundown.png",
+      src: "/work/apex-sundown.webp",
       width: 1600,
       height: 1000,
       alt: "Apex Sundown 3D racing game start screen with circuit selection, graphics settings, and WebGL canvas backdrop.",

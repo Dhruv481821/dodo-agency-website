@@ -1,0 +1,28 @@
+DODO — INDEPENDENT WEB & DIGITAL PRODUCT STUDIO
+Founder: Dhruv Sharma
+GitHub: https://github.com/Dhruv481821
+LinkedIn: https://www.linkedin.com/in/dhurv-sharma-sd/
+
+WHAT WE BUILD
+- Custom Business Websites (Next.js, React, TypeScript, Tailwind CSS)
+- Full-Stack Web Applications (Node.js, Fastify, Java / Spring Boot, PostgreSQL, MongoDB)
+- AI & Automation Workflows (Google Gemini, Ollama local inference, ONNX Runtime, MCP servers)
+- Redesigns, Performance Optimization & Accessibility Audits
+- Optional Ongoing Maintenance (by written agreement)
+
+SELECTED PERSONAL & STUDIO BUILDS
+01. DevTrack AI — Developer OS with Java 21, Spring Boot 3, PostgreSQL, Google Gemini
+02. SSL Monitor — TLS monitoring dashboard, Fastify API, background worker & 9-tool MCP server
+03. Dresher — In-browser AI wardrobe & outfit planner using U2NetP & CLIP (ONNX)
+04. LeadHunter — Local-first Next.js + SQLite + Ollama sales intelligence workspace
+05. SkillForge AI — Full-stack assessment & coding practice platform with local AI feedback
+06. Aether Wallpapers — Live-rendered HTML5 Canvas & WebGL-style wallpaper showcase
+07. Personal Portfolio — Interactive developer portfolio with command palette & SQL playground
+08. Internship Tracker — Zero-framework Java REST API + MySQL application tracker
+09. Apex Sundown — 3D WebGL & Android racing game with procedural Web Audio
+
+PROCESS
+01 Plan -> Written proposal and custom quotation
+02 Design -> Page structure and visual direction
+03 Develop -> Staged build tested across devices
+04 Launch -> Deployment, domain setup, and handover

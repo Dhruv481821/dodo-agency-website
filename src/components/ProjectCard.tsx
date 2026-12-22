@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="h3 text-[1.2rem]">
-            <Link href={`/work#${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
+            <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
               {project.title}
             </Link>
           </h3>

@@ -1,4 +1,4 @@
-import { DeviceFrame } from "@/components/DeviceFrame";
+import { HeroShowcase } from "@/components/home/HeroShowcase";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { GlassShapes } from "@/components/ui/GlassShapes";
 import { primaryCta } from "@/config/navigation";
@@ -12,7 +12,7 @@ const stats = [
 ] as const;
 
 export function HomeHero() {
-  const showcase = projects.find((project) => project.slug === "ssl-monitor") ?? projects[0];
+  const showcaseItems = projects.filter((project) => project.featured).slice(0, 4);
   return (
     <section aria-labelledby="hero-title" className="page-bg relative overflow-hidden">
       <GlassShapes variant="hero" className="-right-24 -top-16 hidden h-[115%] w-[52rem] opacity-70 lg:block" />
@@ -48,12 +48,7 @@ export function HomeHero() {
         </div>
 
         <div className="relative min-w-0 lg:col-span-6">
-          <div className="float-slow relative mx-auto max-w-[34rem] lg:ml-auto lg:mr-0 lg:max-w-none lg:pl-6">
-            <DeviceFrame image={showcase.image} variant="laptop" priority sizes="(min-width: 1024px) 560px, 90vw" />
-            <p className="mt-5 text-center text-xs font-medium text-muted lg:text-right">
-              {showcase.title} · {showcase.imageNote}
-            </p>
-          </div>
+          <HeroShowcase items={showcaseItems} />
         </div>
       </div>
     </section>

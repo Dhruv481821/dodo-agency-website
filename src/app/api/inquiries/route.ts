@@ -1,7 +1,9 @@
 import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 import { firstFieldErrors, inquirySchema, type InquiryInput } from "@/lib/inquiry-schema";
+import { sendInquiryNotification } from "@/lib/notify-email";
 import { getHashSalt, getServerSupabase } from "@/lib/supabase-server";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -91,6 +93,15 @@ export async function POST(request: Request) {
     return json({ ok: true }, 200);
   }
 
+  const turnstileToken =
+    typeof payload === "object" && payload !== null && "turnstileToken" in payload
+      ? String((payload as { turnstileToken?: unknown }).turnstileToken ?? "")
+      : undefined;
+  const turnstileOk = await verifyTurnstileToken(turnstileToken, getClientIp(request));
+  if (!turnstileOk) {
+    return json({ ok: false, error: "Bot verification failed. Please try again." }, 403);
+  }
+
   const db = getServerSupabase();
   const salt = getHashSalt();
   if (!db || !salt) {
@@ -124,6 +135,8 @@ export async function POST(request: Request) {
     console.error("inquiry_insert_failed", { code: insertError.code });
     return json({ ok: false, error: "We could not save your inquiry. Please try again later." }, 503);
   }
+
+  await sendInquiryNotification(data);
 
   return json({ ok: true }, 201);
 }

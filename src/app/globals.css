@@ -11,7 +11,7 @@
    Ratios computed with the WCAG formula. Change colours here only (placeholder text is #667085, ~4.9:1).
    ========================================================================== */
 
-@theme inline {
+@theme {
   --color-bg: #ffffff;
   --color-tint: #f3f7ff;
   --color-tint-2: #e8f0ff;
@@ -25,14 +25,56 @@
   --color-whatsapp: #25d366;
   --color-danger: #b42318;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-
   --shadow-card: 0 1px 2px rgb(10 17 36 / 0.04), 0 8px 24px -8px rgb(31 92 255 / 0.1);
   --shadow-lift: 0 2px 4px rgb(10 17 36 / 0.05), 0 18px 40px -12px rgb(31 92 255 / 0.22);
 }
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
 :root {
   --header-h: 4rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #080d1a;
+  --color-tint: #0f172a;
+  --color-tint-2: #17233f;
+  --color-line: #1e2942;
+  --color-line-strong: #2c3b5e;
+  --color-fg: #f3f6fc;
+  --color-muted: #9aa7c2;
+  --color-accent: #4c7eff;
+  --color-accent-press: #3566eb;
+  --color-navy: #1f5cff;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px -8px rgb(0 0 0 / 0.45);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px -12px rgb(31 92 255 / 0.25);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .btn-ghost,
+[data-theme="dark"] .field-input {
+  background: #0d1527;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--color-bg) !important;
+}
+
+[data-theme="dark"] .text-fg,
+[data-theme="dark"] .h2,
+[data-theme="dark"] .h3,
+[data-theme="dark"] .display {
+  color: var(--color-fg);
+}
+
+[data-theme="dark"] .page-bg {
+  background:
+    radial-gradient(60rem 28rem at 85% -8%, rgb(31 92 255 / 0.2), transparent 70%),
+    radial-gradient(40rem 24rem at 0% 0%, rgb(76 126 255 / 0.14), transparent 70%),
+    linear-gradient(180deg, #0b1222 0%, #080d1a 70%);
 }
 
 html {

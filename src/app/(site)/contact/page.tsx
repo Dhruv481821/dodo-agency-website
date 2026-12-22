@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon, type IconName } from "@/components/Icon";
+import { ScopeEstimator } from "@/components/ScopeEstimator";
 import { WhatsAppActions } from "@/components/WhatsAppActions";
 import { siteConfig } from "@/config/site";
 
@@ -29,8 +30,9 @@ export default function ContactPage() {
             <p className="lede reveal mt-6" style={{ "--d": "120ms" } as React.CSSProperties}>
               Tell me about your project. You can also reach me directly on WhatsApp or by email.
             </p>
-            <div className="reveal mt-8" style={{ "--d": "180ms" } as React.CSSProperties}>
+            <div className="reveal mt-8 space-y-5" style={{ "--d": "180ms" } as React.CSSProperties}>
               <WhatsAppActions />
+              <ScopeEstimator />
             </div>
           </div>
 

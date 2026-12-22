@@ -1,3 +1,4 @@
+import { EngagementSection } from "@/components/home/EngagementSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HowItWorks } from "@/components/home/HowItWorks";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <WorkPreview />
       <StudioSection />
       <TechStackSection />
+      <EngagementSection />
       <HowItWorks />
       <FaqSection />
       <div className="pt-14 sm:pt-20">

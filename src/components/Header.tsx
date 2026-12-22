@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { navItems, primaryCta } from "@/config/navigation";
@@ -27,7 +28,7 @@ export function Header() {
   const isActive = (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-bg/85 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-6">
         <Link href="/" onClick={close} aria-label={`${siteConfig.name} home`}>
           <Wordmark />
@@ -46,7 +47,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <ButtonLink href={primaryCta.href} className="hidden !min-h-10 !px-5 !text-[0.85rem] sm:inline-flex">
             {primaryCta.label}
           </ButtonLink>

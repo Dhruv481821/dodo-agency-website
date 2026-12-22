@@ -12,8 +12,8 @@ export const navItems: readonly NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/#services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/#process", label: "Process" },
-  { href: "/#studio", label: "Studio" },
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Notes" },
   { href: "/#faq", label: "FAQ" },
 ];
 
@@ -23,5 +23,5 @@ export const primaryCta = { href: "/contact", label: "Start a project" } as cons
 /** Section ids that the home page renders. */
 export const homeSectionIds = ["services", "work", "process", "studio", "faq"] as const;
 
-/** Public, indexable routes (used by the sitemap). `/thank-you` is deliberately absent. */
-export const indexableRoutes = ["/", "/work", "/contact", "/privacy", "/terms"] as const;
+/** Public, indexable routes (used by the sitemap). `/thank-you` and `/admin` are deliberately absent. */
+export const indexableRoutes = ["/", "/work", "/about", "/blog", "/contact", "/privacy", "/terms"] as const;

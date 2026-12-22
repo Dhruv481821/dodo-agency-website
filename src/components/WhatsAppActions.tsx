@@ -4,7 +4,8 @@ import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact-links";
 
 /** Both actions open the configured WhatsApp number with a prefilled draft. There is no call-booking system. */
 export const whatsappLinks = {
-  chat: () => buildWhatsAppUrl(siteConfig.contact.whatsappNumber, "Hi, I'd like to discuss a website project."),
+  chat: (draft = "Hi, I'd like to discuss a website project.") =>
+    buildWhatsAppUrl(siteConfig.contact.whatsappNumber, draft),
   call: () =>
     buildWhatsAppUrl(siteConfig.contact.whatsappNumber, "Hi, I'd like to request a call about a website project."),
 };
@@ -42,14 +43,16 @@ function ActionCard({
   );
 }
 
-/** Chat / call-request / email cards. Each one is hidden when its contact detail is not configured. */
+/** Chat / call-request / booking / email cards. Each one is hidden when its contact detail is not configured. */
 export function WhatsAppActions() {
   const chat = whatsappLinks.chat();
   const call = whatsappLinks.call();
+  const bookingUrl = /^https:\/\//i.test(siteConfig.contact.bookingUrl) ? siteConfig.contact.bookingUrl : "";
   const mailto = buildMailtoUrl(siteConfig.contact.email, "Website project inquiry");
-  if (!chat && !call && !mailto) return null;
+  if (!chat && !call && !bookingUrl && !mailto) return null;
   return (
     <div className="flex flex-col gap-3">
+      {bookingUrl ? <ActionCard href={bookingUrl} icon="clock" title="Book a discovery call" note="Pick a time slot directly" /> : null}
       {chat ? <ActionCard href={chat} icon="whatsapp" title="Chat on WhatsApp" note="Opens WhatsApp with a draft message" whatsapp /> : null}
       {call ? <ActionCard href={call} icon="phone" title="Request a call" note="Sent as a WhatsApp message" /> : null}
       {mailto ? <ActionCard href={mailto} icon="mail" title="Email" note={siteConfig.contact.email} external={false} /> : null}

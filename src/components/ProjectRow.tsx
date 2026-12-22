@@ -1,4 +1,5 @@
 import { DeviceFrame } from "@/components/DeviceFrame";
+import { ImageLightbox } from "@/components/ImageLightbox";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { Project } from "@/config/projects";
 
@@ -9,7 +10,9 @@ export function ProjectRow({ project, flip }: { project: Project; flip: boolean 
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className={`min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
           <div className="rounded-[1.25rem] bg-tint p-4 sm:p-6">
-            <DeviceFrame image={project.image} sizes="(min-width: 1024px) 640px, 100vw" />
+            <ImageLightbox image={project.image} caption={`${project.title} · ${project.imageNote}`}>
+              <DeviceFrame image={project.image} sizes="(min-width: 1024px) 640px, 100vw" />
+            </ImageLightbox>
           </div>
           <p className="mt-3 flex items-center gap-2 text-xs font-medium text-muted">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -39,11 +42,19 @@ export function ProjectRow({ project, flip }: { project: Project; flip: boolean 
               </li>
             ))}
           </ul>
-          {project.repoUrl ? (
-            <ButtonLink href={project.repoUrl} external variant="ghost" className="mt-6" arrow={false} icon="external">
-              View source on GitHub
-            </ButtonLink>
-          ) : null}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href={`/work/${project.slug}`}>Case study</ButtonLink>
+            {project.liveUrl ? (
+              <ButtonLink href={project.liveUrl} external variant="ghost" arrow={false} icon="external">
+                Live preview
+              </ButtonLink>
+            ) : null}
+            {project.repoUrl ? (
+              <ButtonLink href={project.repoUrl} external variant="ghost" arrow={false} icon="external">
+                GitHub
+              </ButtonLink>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>

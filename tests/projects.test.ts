@@ -11,6 +11,7 @@ describe("selected work", () => {
       "devtrack-ai",
       "ssl-monitor",
       "dresher",
+      "leadhunter",
       "skillforge-ai",
       "aether-wallpapers",
       "personal-portfolio",
