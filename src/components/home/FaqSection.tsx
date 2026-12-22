@@ -30,7 +30,7 @@ export const faqs = [
   {
     question: "How is my project information handled?",
     answer:
-      "The contact form saves what you submit to a private database, used only to reply and prepare a proposal. The thank-you page appears only after the server confirms your inquiry was saved. The privacy notice has the details.",
+      "The form prepares a draft in your browser. You choose WhatsApp or email and press Send in that app. The website does not store your draft.",
   },
 ] as const;
 

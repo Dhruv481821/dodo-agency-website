@@ -22,15 +22,19 @@ export function buildMailtoUrl(email: string, subject?: string, body?: string): 
 }
 
 /** Human-readable message built only from validated form data. */
-export function buildInquiryMessage(data: InquiryInput): string {
+export function buildInquiryMessage(data: InquiryInput, fullDraft = false): string {
   const lines = ["Hi, I'd like to discuss a website project.", "", `Name: ${data.name}`];
+  if (fullDraft) {
+    lines.push("Email: " + data.email);
+    if (data.phone) lines.push("Phone: " + data.phone);
+  }
   if (data.businessName) lines.push(`Business: ${data.businessName}`);
   lines.push(`Project type: ${labelFor(projectTypeOptions, data.projectType)}`);
   if (data.budget) lines.push(`Budget: ${labelFor(budgetOptions, data.budget)}`);
   if (data.timeline) lines.push(`Timeline: ${labelFor(timelineOptions, data.timeline)}`);
   if (data.existingWebsite) lines.push(`Current website: ${data.existingWebsite}`);
   const details =
-    data.requirements.length > MAX_DETAILS_IN_MESSAGE
+    !fullDraft && data.requirements.length > MAX_DETAILS_IN_MESSAGE
       ? `${data.requirements.slice(0, MAX_DETAILS_IN_MESSAGE).trimEnd()}…`
       : data.requirements;
   lines.push("", "Details:", details);

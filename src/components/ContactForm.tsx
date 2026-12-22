@@ -1,16 +1,13 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { budgetOptions, projectTypeOptions, timelineOptions } from "@/config/inquiry-options";
 import { siteConfig } from "@/config/site";
-import { buildInquiryMessage, buildWhatsAppUrl } from "@/lib/contact-links";
-import { markInquiryConfirmed } from "@/lib/inquiry-flag";
+import { buildInquiryMessage, buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact-links";
 import { firstFieldErrors, inquirySchema, type InquiryFormValues } from "@/lib/inquiry-schema";
 
-type Status = "idle" | "submitting" | "saved" | "error";
 
 const emptyValues: InquiryFormValues = {
   name: "",
@@ -29,15 +26,13 @@ const emptyValues: InquiryFormValues = {
 export function ContactForm() {
   const [values, setValues] = useState<InquiryFormValues>(emptyValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<Status>("idle");
   const [formError, setFormError] = useState("");
-  const [whatsappNote, setWhatsappNote] = useState("");
-  const statusRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
-
-  const whatsappConfigured = buildWhatsAppUrl(siteConfig.contact.whatsappNumber) !== null;
+  const [draft, setDraft] = useState<{ body: string; destination: string; url: string; manual: boolean } | null>(null);
+  const whatsapp = buildWhatsAppUrl(siteConfig.contact.whatsappNumber);
+  const email = buildMailtoUrl(siteConfig.contact.email);
 
   function update<K extends keyof InquiryFormValues>(key: K, value: InquiryFormValues[K]) {
+    setDraft(null);
     setValues((current) => ({ ...current, [key]: value }));
     if (errors[key]) setErrors((current) => ({ ...current, [key]: "" }));
   }
@@ -49,113 +44,35 @@ export function ContactForm() {
     if (failing[0]) document.getElementById(`field-${failing[0]}`)?.focus();
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting") return;
-    setFormError("");
-    setWhatsappNote("");
-
+    setDraft(null);
     const parsed = inquirySchema.safeParse(values);
     if (!parsed.success) {
       const fieldErrors = firstFieldErrors(parsed.error);
       setErrors(fieldErrors);
-      setStatus("error");
-      setFormError("Please fix the highlighted fields and try again.");
+      setFormError("Check the highlighted fields to prepare your draft.");
       focusFirstError(fieldErrors);
       return;
     }
-
-    setErrors({});
-    setStatus("submitting");
-    try {
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const result = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        error?: string;
-        fieldErrors?: Record<string, string>;
-      } | null;
-
-      if (response.ok && result?.ok === true) {
-        // Confirmed persistence. Redirect only if the success flag could be stored; otherwise the
-        // thank-you page could not verify the submission, so show the confirmation inline instead.
-        if (markInquiryConfirmed()) {
-          router.push("/thank-you");
-          return;
-        }
-        setStatus("saved");
-        queueMicrotask(() => statusRef.current?.focus());
-        return;
-      }
-
-      if (result?.fieldErrors) {
-        setErrors(result.fieldErrors);
-        focusFirstError(result.fieldErrors);
-      }
-      setStatus("error");
-      setFormError(result?.error ?? "We could not save your inquiry. Please try again.");
-    } catch {
-      setStatus("error");
-      setFormError("Network problem — your inquiry was NOT saved. Please check your connection and try again.");
-    }
-  }
-
-  /** Explicit, separate action: opens WhatsApp with a prefilled draft. The visitor must still press Send there. */
-  function continueOnWhatsApp() {
-    setWhatsappNote("");
-    const parsed = inquirySchema.safeParse(values);
-    if (!parsed.success) {
-      const fieldErrors = firstFieldErrors(parsed.error);
-      setErrors(fieldErrors);
-      setFormError("Please complete the required fields first so we can prepare your WhatsApp message.");
-      setStatus("error");
-      focusFirstError(fieldErrors);
-      return;
-    }
-    const url = buildWhatsAppUrl(siteConfig.contact.whatsappNumber, buildInquiryMessage(parsed.data));
-    if (!url) {
-      setWhatsappNote("WhatsApp is not available right now.");
-      return;
-    }
-    window.open(url, "_blank", "noopener,noreferrer");
-    setWhatsappNote("WhatsApp opened with a draft message. Nothing is sent until you press Send there.");
-  }
-
-  function reset() {
-    setValues(emptyValues);
     setErrors({});
     setFormError("");
-    setWhatsappNote("");
-    setStatus("idle");
-  }
+    const button = (event.nativeEvent as SubmitEvent).submitter;
+    const useEmail = button?.getAttribute("value") === "email" || !whatsapp;
+    const body = buildInquiryMessage(parsed.data, true);
+    const destination = useEmail ? "email" : "WhatsApp";
+    const base = useEmail ? email : whatsapp;
+    const url = useEmail
+      ? buildMailtoUrl(siteConfig.contact.email, "Website project inquiry", body)
+      : buildWhatsAppUrl(siteConfig.contact.whatsappNumber, body);
+    if (!url || !base) return;
 
-  if (status === "saved") {
-    return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-line bg-tint p-6 outline-none">
-        <h3 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-fg">
-          <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-white">
-            <Icon name="check" className="h-4 w-4" />
-          </span>
-          Your inquiry was saved
-        </h3>
-        <p className="mt-3 text-[0.97rem] text-muted">Thank you. I will reply using the contact details you provided, as soon as I can.</p>
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          {whatsappConfigured ? (
-            <button type="button" className="btn btn-ghost" onClick={continueOnWhatsApp}>
-              <Icon name="whatsapp" />
-              Also message me on WhatsApp
-            </button>
-          ) : null}
-          <button type="button" className="btn btn-ghost" onClick={reset}>
-            Send another inquiry
-          </button>
-        </div>
-        {whatsappNote ? <p className="mt-3 text-sm text-muted">{whatsappNote}</p> : null}
-      </div>
-    );
+    // Some mail clients truncate long links. Offer the complete text for copying instead.
+    const manual = url.length > 1900;
+    setDraft({ body, destination, url: manual ? base : url, manual });
+    if (manual) return;
+    if (useEmail) window.location.href = url;
+    else window.open(url, "_blank", "noopener,noreferrer");
   }
 
   const describedBy = (key: string) => (errors[key] ? `error-${key}` : undefined);
@@ -343,7 +260,7 @@ export function ContactForm() {
             <Link href="/privacy" className="link-u font-semibold text-fg">
               privacy notice
             </Link>{" "}
-            and agree that my details are stored so you can respond to my inquiry.
+            and agree to share these details with my chosen messaging app.
             <span aria-hidden="true" className="text-accent">
               {" "}
               *
@@ -366,23 +283,35 @@ export function ContactForm() {
         ) : null}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button type="submit" className="btn btn-primary sm:flex-1" disabled={status === "submitting"}>
-          {status === "submitting" ? "Saving your inquiry…" : "Send message"}
-          {status === "submitting" ? null : <Icon name="arrow" className="h-4 w-4" />}
-        </button>
-        {whatsappConfigured ? (
-          <button type="button" className="btn btn-ghost" onClick={continueOnWhatsApp}>
-            <Icon name="whatsapp" />
-            Continue on WhatsApp instead
-          </button>
-        ) : null}
-      </div>
-      <p className="mt-4 text-xs leading-relaxed text-muted">
-        Your inquiry is saved when you send this form.
-        {whatsappConfigured && " The WhatsApp option opens a draft without saving it here. Press Send in WhatsApp to share it."}
+      <p className="mt-5 text-sm leading-relaxed text-muted">
+        Choose an app to prepare your draft. Review it and press Send there. This website doesn’t save your inquiry.
       </p>
-      {whatsappNote ? <p className="mt-2 text-sm text-fg">{whatsappNote}</p> : null}
+      <div className="mt-4 flex flex-wrap gap-3">
+        {whatsapp && (
+          <button type="submit" value="whatsapp" className="btn btn-primary grow">
+            <Icon name="whatsapp" /> Open WhatsApp
+          </button>
+        )}
+        {email && (
+          <button type="submit" value="email" className="btn btn-ghost grow">
+            <Icon name="mail" /> Open email
+          </button>
+        )}
+        {!email && !whatsapp && <p role="alert">Contact options are currently unavailable.</p>}
+      </div>
+      {draft && (
+        <div className="mt-4 rounded-2xl bg-tint p-4 text-sm">
+          <p role="status">
+            {draft.manual ? "Your draft is too long for a link. Copy it below and paste it into your app." :
+              "Your draft is ready. If your app didn’t open, copy the message below."}
+          </p>
+          <textarea readOnly aria-label="Project inquiry draft" className="field-input my-3" rows={5}
+            value={draft.body} onFocus={e => e.target.select()} />
+          <a href={draft.url} className="link-u font-semibold" target="_blank" rel="noopener noreferrer">
+            Open {draft.destination} ↗
+          </a>
+        </div>
+      )}
     </form>
   );
 }

@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Start a project with ${siteConfig.name}. Share your goals, preferred timeline and project requirements.`,
+  description: `Start a project with ${siteConfig.name}. Prepare a project inquiry and send it via WhatsApp or email.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
               Let’s <span className="accent">talk.</span>
             </h1>
             <p className="lede reveal mt-6" style={{ "--d": "120ms" } as React.CSSProperties}>
-              What do you want to build? Tell me who it’s for and what you’d like people to do on your site.
+              Reach me directly or use the form to draft a project inquiry for WhatsApp or email.
             </p>
             <a href="#inquiry" className="contact-jump btn btn-primary mt-5">Go to inquiry form ↓</a>
             <div className="reveal mt-8 space-y-5" style={{ "--d": "180ms" } as React.CSSProperties}>

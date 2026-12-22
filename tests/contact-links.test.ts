@@ -59,4 +59,17 @@ describe("buildInquiryMessage", () => {
     const long = inquirySchema.parse({ ...parsed, requirements: "x".repeat(2500) });
     expect(buildInquiryMessage(long).length).toBeLessThan(1300);
   });
+
+  it("keeps all details for an explicit draft, including long text and reply details", () => {
+    const requirements = "A & B? #1\n" + "x".repeat(2400);
+    const data = inquirySchema.parse({ ...parsed, requirements, phone: "+1 555 010 0199" });
+    const draft = buildInquiryMessage(data, true);
+    expect(draft).toContain(data.email);
+    expect(draft).toContain(data.phone);
+    expect(draft).toContain(requirements);
+    const mail = new URL(buildMailtoUrl("hello@example.com", "Project", draft)!);
+    const chat = new URL(buildWhatsAppUrl("15550100199", draft)!);
+    expect(mail.searchParams.get("body")).toBe(draft);
+    expect(chat.searchParams.get("text")).toBe(draft);
+  });
 });
