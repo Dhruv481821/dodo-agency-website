@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 const UPDATED = "22 December 2026";
 
 const summary: readonly LegalSummary[] = [
-  { icon: "user", title: "Information collected", text: "The form prepares a draft in your browser. The studio receives only what you send.", sectionId: "collect" },
+  { icon: "user", title: "Information collected", text: "Send inquiry shares the details you enter with the studio through EmailJS.", sectionId: "collect" },
   { icon: "shield", title: "How it is used", text: "To reply, discuss your project and prepare a proposal. Not sold or used for advertising.", sectionId: "use" },
-  { icon: "users", title: "Who processes it", text: "Vercel hosts the site. Your chosen messaging provider handles the draft you open.", sectionId: "processors" },
+  { icon: "users", title: "Who processes it", text: "Vercel hosts the site. EmailJS delivers form submissions. You can also choose a messaging app.", sectionId: "processors" },
   { icon: "lock", title: "How it is protected", text: "The site uses HTTPS and does not save form drafts.", sectionId: "security" },
   { icon: "clock", title: "Retention", text: "Kept as long as needed and removed by hand when no longer needed or when you ask.", sectionId: "retention" },
   { icon: "mail", title: "Your rights", text: "You can ask what is held about you and request correction or deletion.", sectionId: "rights" },
@@ -62,7 +62,8 @@ export default function PrivacyPage() {
               timeline.
             </li>
           </ul>
-          <p>Opening a draft passes the details to WhatsApp or your email app through a link. The link may appear in browser history. The studio receives your message only after you send it.</p>
+          <p>When you click Send inquiry, your browser sends the form details to EmailJS for delivery to the studio inbox. You do not need to open another app.</p>
+          <p>Alternatively, opening a draft passes the details to WhatsApp or your email app through a link. The link may appear in browser history. The studio receives your message only after you send it.</p>
           <p>Please do not put passwords, identity numbers or payment details in the form.</p>
         </>
       ),
@@ -75,7 +76,7 @@ export default function PrivacyPage() {
           <p>
             Your details are used to reply to you, discuss your project, prepare a custom proposal and keep a record of that
             conversation. They are not sold, not used for advertising, and not shared except with the service providers listed below.
-            You choose whether to open a draft and whether to send the message.
+            You choose whether to send the inquiry directly or open a draft.
           </p>
         </>
       ),
@@ -89,6 +90,9 @@ export default function PrivacyPage() {
             <li>
               <strong>Vercel</strong> hosts the website and may process standard request data, such as IP address, browser type and
               requested pages, in server logs to deliver and secure the site.
+            </li>
+            <li>
+              <strong>EmailJS</strong> processes direct inquiries and may retain delivery history. The studio receives the message in Gmail.
             </li>
             <li>
               <strong>WhatsApp or your email provider</strong>, only if you choose to contact the studio that way. Their own terms and
@@ -144,7 +148,7 @@ export default function PrivacyPage() {
       body: (
         <>
           <ul className={legalListClass}>
-            <li>The website prepares the draft in your browser without sending it to a Dodo database.</li>
+            <li>The form does not save a copy of your inquiry in a Dodo database.</li>
             <li>The website is served over HTTPS.</li>
           </ul>
           <p>

@@ -30,7 +30,7 @@ export const faqs = [
   {
     question: "How is my project information handled?",
     answer:
-      "The form prepares a draft in your browser. You choose WhatsApp or email and press Send in that app. The website does not store your draft.",
+      "Send inquiry emails your details to me through EmailJS. I use them to reply and prepare a proposal. You can also open a WhatsApp or email draft and send it yourself.",
   },
 ] as const;
 
