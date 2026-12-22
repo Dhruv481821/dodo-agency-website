@@ -8,20 +8,23 @@ const publicDir = path.resolve(__dirname, "..", "public");
 describe("selected work", () => {
   it("shows the verified personal and studio projects, in order", () => {
     expect(projects.map((project) => project.slug)).toEqual([
-      "devtrack-ai",
-      "ssl-monitor",
       "dresher",
+      "apex-sundown",
+      "bite-and-reel",
+      "aether-wallpapers",
+      "ultron",
+      "personal-portfolio",
+      "ssl-monitor",
       "leadhunter",
       "skillforge-ai",
-      "aether-wallpapers",
-      "personal-portfolio",
       "internship-tracker",
-      "apex-sundown",
     ]);
   });
 
-  it("does not include projects that are not ready (ULTRON)", () => {
-    expect(JSON.stringify(projects).toLowerCase()).not.toContain("ultron");
+  it("features the six carousel projects in presentation order", () => {
+    expect(projects.filter(p => p.featured).map(p => p.slug)).toEqual([
+      "dresher", "apex-sundown", "bite-and-reel", "aether-wallpapers", "ultron", "personal-portfolio",
+    ]);
   });
 
   it("links only to the owner's GitHub repositories over https", () => {

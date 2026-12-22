@@ -16,23 +16,21 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <ServicesSection />
       <WorkPreview />
+      <ServicesSection />
       <StudioSection />
       <TechStackSection />
       <EngagementSection />
       <HowItWorks />
       <FaqSection />
-      <div className="pt-14 sm:pt-20">
-        <CtaBand eyebrow="Let’s build together" title={<>Have a project <span className="accent">in mind?</span></>}>
-          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
-          {whatsapp ? (
-            <ButtonLink href={whatsapp} external variant="ghost" icon="whatsapp" arrow={false}>
-              Chat on WhatsApp
-            </ButtonLink>
-          ) : null}
-        </CtaBand>
-      </div>
+      <CtaBand eyebrow="Let’s build together" title={<>Have a project <span className="accent">in mind?</span></>}>
+        <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+        {whatsapp ? (
+          <ButtonLink href={whatsapp} external variant="ghost" icon="whatsapp" arrow={false}>
+            Chat on WhatsApp
+          </ButtonLink>
+        ) : null}
+      </CtaBand>
     </>
   );
 }

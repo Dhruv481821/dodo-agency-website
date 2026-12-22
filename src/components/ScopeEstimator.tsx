@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import type { projectTypeOptions } from "@/config/inquiry-options";
 import { Icon } from "@/components/Icon";
 
 const projectScopes = [
-  { id: "Business website", label: "Business website", weeks: "1–2 weeks" },
-  { id: "Web application / SaaS", label: "Web app / MVP", weeks: "3–6 weeks" },
-  { id: "E-commerce / online store", label: "Online store", weeks: "2–4 weeks" },
-  { id: "Redesign / improvements", label: "Redesign / audit", weeks: "1–2 weeks" },
-] as const;
+  { id: "business-website", label: "Business website", weeks: "1–2 weeks" },
+  { id: "web-app", label: "Web app / MVP", weeks: "3–6 weeks" },
+  { id: "ecommerce", label: "Online store", weeks: "2–4 weeks" },
+  { id: "redesign", label: "Redesign / audit", weeks: "1–2 weeks" },
+] as const satisfies readonly { id: (typeof projectTypeOptions)[number]["value"]; label: string; weeks: string }[];
 
 const addons = [
   "Authentication & user accounts",
@@ -30,7 +31,7 @@ export function ScopeEstimator() {
   const currentScope = projectScopes.find((s) => s.id === selectedType) ?? projectScopes[0];
 
   const applyToForm = () => {
-    const summary = `Scope estimator selection:\n- Type: ${selectedType} (typical estimate: ${currentScope.weeks})\n- Features: ${
+    const summary = `Scope estimator selection:\n- Type: ${currentScope.label} (typical estimate: ${currentScope.weeks})\n- Features: ${
       selectedAddons.length > 0 ? selectedAddons.join(", ") : "Standard core setup"
     }`;
 
@@ -43,7 +44,8 @@ export function ScopeEstimator() {
     }
     if (detailsEl) {
       const textareaSetter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
-      textareaSetter?.call(detailsEl, summary);
+      const notes = detailsEl.value.replace(/^Scope estimator selection:\n- Type: [^\n]*\n- Features: [^\n]*\n*/, "");
+      textareaSetter?.call(detailsEl, notes ? summary + "\n\n" + notes : summary);
       detailsEl.dispatchEvent(new Event("input", { bubbles: true }));
       detailsEl.focus();
     }
@@ -66,6 +68,7 @@ export function ScopeEstimator() {
           return (
             <button
               key={scope.id}
+              aria-pressed={active}
               type="button"
               onClick={() => setSelectedType(scope.id)}
               className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
@@ -84,6 +87,7 @@ export function ScopeEstimator() {
           return (
             <button
               key={addon}
+              aria-pressed={active}
               type="button"
               onClick={() => toggleAddon(addon)}
               className={`rounded-full border px-2.5 py-1 text-[0.72rem] font-medium transition-colors ${

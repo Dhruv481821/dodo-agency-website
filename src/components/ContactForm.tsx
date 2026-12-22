@@ -332,7 +332,7 @@ export function ContactForm() {
           <input
             id="field-privacyAccepted"
             type="checkbox"
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[#1f5cff]"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
             checked={values.privacyAccepted}
             onChange={(e) => update("privacyAccepted", e.target.checked)}
             aria-invalid={Boolean(errors.privacyAccepted)}
@@ -379,8 +379,8 @@ export function ContactForm() {
         ) : null}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        &ldquo;Send message&rdquo; saves your details on the server. &ldquo;Continue on WhatsApp&rdquo; only opens WhatsApp with a draft
-        message and does not save anything here; you must press Send in WhatsApp yourself.
+        Your inquiry is saved when you send this form.
+        {whatsappConfigured && " The WhatsApp option opens a draft without saving it here. Press Send in WhatsApp to share it."}
       </p>
       {whatsappNote ? <p className="mt-2 text-sm text-fg">{whatsappNote}</p> : null}
     </form>

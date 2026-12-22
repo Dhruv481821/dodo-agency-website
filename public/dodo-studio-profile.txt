@@ -11,15 +11,16 @@ WHAT WE BUILD
 - Optional Ongoing Maintenance (by written agreement)
 
 SELECTED PERSONAL & STUDIO BUILDS
-01. DevTrack AI — Developer OS with Java 21, Spring Boot 3, PostgreSQL, Google Gemini
+01. ULTRON — Local-first AI assistant
 02. SSL Monitor — TLS monitoring dashboard, Fastify API, background worker & 9-tool MCP server
 03. Dresher — In-browser AI wardrobe & outfit planner using U2NetP & CLIP (ONNX)
 04. LeadHunter — Local-first Next.js + SQLite + Ollama sales intelligence workspace
 05. SkillForge AI — Full-stack assessment & coding practice platform with local AI feedback
 06. Aether Wallpapers — Live-rendered HTML5 Canvas & WebGL-style wallpaper showcase
-07. Personal Portfolio — Interactive developer portfolio with command palette & SQL playground
+07. Personal Portfolio — Software development and AI automation
 08. Internship Tracker — Zero-framework Java REST API + MySQL application tracker
 09. Apex Sundown — 3D WebGL & Android racing game with procedural Web Audio
+10. Bite & Reel — Dinner and movie planner
 
 PROCESS
 01 Plan -> Written proposal and custom quotation

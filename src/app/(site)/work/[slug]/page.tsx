@@ -37,7 +37,7 @@ export default async function ProjectCaseStudyPage({ params }: { params: Promise
 
   return (
     <>
-      <section className="page-bg border-b border-line">
+      <section className="page-bg case-cover">
         <div className="container-x pb-12 pt-12 sm:pt-16">
           <Link href="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
             <span aria-hidden="true">←</span> All projects
@@ -70,7 +70,7 @@ export default async function ProjectCaseStudyPage({ params }: { params: Promise
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-[1.35rem] border border-line bg-tint p-4 sm:p-6">
+              <div className="project-screen p-4 sm:p-6">
                 <DeviceFrame image={project.image} variant="laptop" priority sizes="(min-width: 1024px) 580px, 100vw" />
               </div>
               <p className="mt-3 flex items-center gap-2 text-xs font-medium text-muted">

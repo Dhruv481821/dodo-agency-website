@@ -6,10 +6,10 @@ import type { Project } from "@/config/projects";
 /** Full project entry for /work: real screenshot with provenance caption, verified facts, stack, optional source link. */
 export function ProjectRow({ project, flip }: { project: Project; flip: boolean }) {
   return (
-    <article id={project.slug} className="card scroll-mt-24 overflow-hidden p-4 sm:p-6 lg:p-8">
+    <article id={project.slug} className="project-entry scroll-mt-24 overflow-hidden p-4 sm:p-6 lg:p-8">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className={`min-w-0 lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-          <div className="rounded-[1.25rem] bg-tint p-4 sm:p-6">
+          <div className="project-screen rounded-[1.25rem] bg-tint p-4 sm:p-6">
             <ImageLightbox image={project.image} caption={`${project.title} · ${project.imageNote}`}>
               <DeviceFrame image={project.image} sizes="(min-width: 1024px) 640px, 100vw" />
             </ImageLightbox>

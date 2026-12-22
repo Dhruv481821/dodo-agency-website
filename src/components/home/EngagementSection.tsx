@@ -21,7 +21,7 @@ const models: readonly {
     badge: "Milestone based",
     title: "Web App / MVP",
     summary: "Full-stack applications, dashboards, or AI-powered tools built in staged, testable milestones.",
-    includes: ["Database & API architecture", "Authentication & security", "Automated tests & type safety", "Source code ownership"],
+    includes: ["Database & API architecture", "Authentication & security", "Automated tests & type safety", "Source code handover terms"],
   },
   {
     icon: "shield",
@@ -34,13 +34,13 @@ const models: readonly {
 
 export function EngagementSection() {
   return (
-    <section aria-labelledby="engagement-title" className="section bg-tint/50">
+    <section aria-labelledby="engagement-title" className="section options">
       <div className="container-x">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow">Engagement models</p>
-            <h2 id="engagement-title" className="h2 mt-4 max-w-xl">
-              Clear ways to work together, quoted to your scope.
+            <p className="eyebrow">Project options</p>
+            <h2 id="engagement-title" className="h2 mt-4">
+              Ways to work together.
             </h2>
           </div>
           <ButtonLink href={primaryCta.href} variant="ghost">

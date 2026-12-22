@@ -1,20 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import type { ProjectImage } from "@/config/projects";
 
 export function ImageLightbox({ image, caption, children }: { image: ProjectImage; caption: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
 
+  const close = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
+    const previous = document.activeElement;
+    close.current?.focus();
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
+      if (event.key === "Tab") event.preventDefault();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = oldOverflow;
+      if (previous instanceof HTMLElement) previous.focus();
+    };
   }, [open]);
 
   return (
@@ -23,7 +34,7 @@ export function ImageLightbox({ image, caption, children }: { image: ProjectImag
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Inspect ${image.alt}`}
-        className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-none"
+        className="group relative block w-full cursor-zoom-in text-left focus-visible:outline-accent"
       >
         {children}
         <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-navy/80 px-3 py-1 text-[0.7rem] font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
@@ -31,7 +42,7 @@ export function ImageLightbox({ image, caption, children }: { image: ProjectImag
         </span>
       </button>
 
-      {open ? (
+      {open ? createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -49,6 +60,7 @@ export function ImageLightbox({ image, caption, children }: { image: ProjectImag
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close preview"
+                ref={close}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-strong text-fg hover:border-accent hover:text-accent"
               >
                 <Icon name="close" className="h-4 w-4" />
@@ -64,7 +76,8 @@ export function ImageLightbox({ image, caption, children }: { image: ProjectImag
               />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );

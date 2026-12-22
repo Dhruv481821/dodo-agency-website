@@ -13,7 +13,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="studio-footer">
       <div className="container-x grid gap-10 py-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Link href="/" aria-label={`${siteConfig.name} home`}>
@@ -99,7 +99,7 @@ export function Footer() {
           <p>
             © {year} {siteConfig.name}. All rights reserved.
           </p>
-          <p>Independent web development studio</p>
+          <a href="#main">Back to top ↑</a>
         </div>
       </div>
     </footer>

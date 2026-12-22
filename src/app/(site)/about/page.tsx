@@ -21,7 +21,7 @@ const skillGroups: readonly { title: string; items: readonly string[] }[] = [
 ];
 
 const values: readonly { icon: IconName; title: string; text: string }[] = [
-  { icon: "user", title: "Direct builder access", text: "You speak directly with the engineer designing and writing your product." },
+  { icon: "user", title: "One point of contact", text: "You speak directly with the engineer designing and writing your product." },
   { icon: "shield", title: "Honest scope", text: "Written proposals with clear deliverables — no inflated claims or hidden fees." },
   { icon: "code", title: "Clean handover", text: "Standard open-source tools, typed codebases, and documentation you can own." },
 ];
@@ -32,20 +32,20 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About the studio"
+        art="studio" eyebrow="About the studio"
         title={
           <>
-            Built by <span className="accent">{siteConfig.ownerName}.</span>
+            I’m <span className="accent">{siteConfig.ownerName}.</span>
           </>
         }
-        description={`${siteConfig.name} is an independent software and web development studio focused on clear interfaces, reliable backends, and practical AI tooling.`}
+        description="I run Dodo, an independent web studio. I help businesses turn their ideas into websites, apps and tools that save them time."
       />
 
       <section className="section bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             <p className="eyebrow">Background</p>
-            <h2 className="h2 text-[clamp(1.7rem,3vw,2.3rem)]">From full-stack web apps to local-first AI tools.</h2>
+            <h2 className="h2 text-[clamp(1.7rem,3vw,2.3rem)]">Design, code and everything in between.</h2>
             <p className="text-[0.98rem] leading-relaxed text-muted">
               Every project in the {siteConfig.name} portfolio — {projects.length} public and local builds spanning Next.js dashboards,
               Java + Spring Boot monoliths, in-browser ONNX vision apps, and WebGL experiences — was engineered end-to-end from schema
@@ -89,7 +89,7 @@ export default function AboutPage() {
       <section className="section bg-tint/50">
         <div className="container-x">
           <p className="eyebrow">Technical capabilities</p>
-          <h2 className="h2 mt-3">Tools used across production builds.</h2>
+          <h2 className="h2 mt-3">My toolkit.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {skillGroups.map((group) => (
               <div key={group.title} className="card p-6">

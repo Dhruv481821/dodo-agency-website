@@ -9,11 +9,11 @@ const steps: readonly { icon: IconName; title: string; text: string }[] = [
 
 export function HowItWorks() {
   return (
-    <section id="process" aria-labelledby="process-title" className="section bg-white">
+    <section id="process" aria-labelledby="process-title" className="section process">
       <div className="container-x">
         <p className="eyebrow">How it works</p>
-        <h2 id="process-title" className="h2 mt-4 max-w-xl">
-          Four steps from first message to launch.
+        <h2 id="process-title" className="h2 mt-4">
+          From brief to launch.
         </h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (

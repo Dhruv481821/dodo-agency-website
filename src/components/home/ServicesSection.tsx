@@ -47,38 +47,31 @@ const services: readonly {
 
 export function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-title" className="section bg-tint/50">
-      <div className="container-x">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="eyebrow">Capabilities</p>
-            <h2 id="services-title" className="h2 mt-4 max-w-2xl">
-              Everything needed to take a digital product from idea to launch.
-            </h2>
-          </div>
-          <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
-            Request a custom quote <Icon name="arrow" className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <article key={service.title} className="card card-lift flex flex-col p-6">
-              <span className="icon-tile">
-                <Icon name={service.icon} className="h-5 w-5" />
-              </span>
-              <h3 className="h3 mt-5 text-[1.18rem]">{service.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
-              <ul aria-label={`${service.title} deliverables`} className="mt-auto flex flex-wrap gap-1.5 pt-5">
-                {service.deliverables.map((item) => (
-                  <li key={item} className="tag">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+    <section id="services" aria-labelledby="services-title" className="offer section">
+      <div>
+        <p className="eyebrow">Services</p>
+        <h2 id="services-title">What I <br/>build<span>.</span></h2>
+        <Link className="btn btn-primary" href="/contact">Get a quote ↗</Link>
+      </div>
+      <div className="service-menu">
+        {services.map((service, i) => (
+          <details key={service.title} open={i === 0} name="service">
+            <summary>
+              <small>0{i + 1}</small>
+              {service.title}
+              <span className="faq-icon" aria-hidden="true" />
+            </summary>
+            <div>
+              <Icon name={service.icon} className="size-7 shrink-0"/>
+              <div>
+                <p>{service.description}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {service.deliverables.map(item => <li key={item} className="tag">{item}</li>)}
+                </ul>
+              </div>
+            </div>
+          </details>
+        ))}
       </div>
     </section>
   );

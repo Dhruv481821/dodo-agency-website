@@ -24,17 +24,29 @@ export function Header() {
   }, [open]);
 
   const close = () => setOpen(false);
+  if (pathname === "/") {
+    return (
+      <header className="portrait-nav">
+        <Link href="/" aria-label="Dodo Agency home">dodo</Link>
+        <nav aria-label="Primary">
+          <a href="#work">Work</a>
+          <Link href="/about">About</Link>
+          <Link href={primaryCta.href}>Contact ↗</Link>
+        </nav>
+      </header>
+    );
+  }
   /** Only real routes get an active state; `/#section` links are in-page jumps. */
   const isActive = (href: string) => !href.includes("#") && (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-bg/85 backdrop-blur-xl">
+    <header className="studio-nav sticky top-0 z-50">
       <div className="container-x flex h-16 items-center justify-between gap-6">
         <Link href="/" onClick={close} aria-label={`${siteConfig.name} home`}>
           <Wordmark />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -54,7 +66,7 @@ export function Header() {
           </ButtonLink>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-white text-fg md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-white text-fg lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -65,7 +77,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-line bg-white md:hidden">
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="border-t border-line bg-white lg:hidden">
         <div className="container-x flex flex-col py-2">
           {navItems.map((item) => (
             <Link

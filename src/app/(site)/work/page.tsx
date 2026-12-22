@@ -19,13 +19,13 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="Selected work"
+        art="work" eyebrow="Project archive"
         title={
           <>
-            Built &amp; shipped <span className="accent">projects.</span>
+            All work<sup> ({projects.length})</sup>
           </>
         }
-        description="My own applications, AI tools, and interactive web builds — shown to demonstrate engineering quality. They are not client commissions, and every screenshot comes from a real local build."
+        description="Personal projects and studio experiments. Explore the designs, try the live demos and see how I built them."
       />
       <WorkShowcase projects={projects} />
       <CtaBand

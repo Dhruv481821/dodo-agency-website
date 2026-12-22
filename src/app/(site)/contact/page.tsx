@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon, type IconName } from "@/components/Icon";
@@ -7,7 +8,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Start a project with ${siteConfig.name}. Send your requirements through the inquiry form, or message on WhatsApp or email.`,
+  description: `Start a project with ${siteConfig.name}. Share your goals, preferred timeline and project requirements.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -20,18 +21,20 @@ const reassurance: readonly { icon: IconName; title: string; text: string }[] = 
 export default function ContactPage() {
   return (
     <>
-      <section className="page-bg relative overflow-hidden">
+      <section className="contact-layout">
         <div className="container-x grid gap-10 pb-14 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-20">
           <div className="min-w-0 lg:col-span-5">
             <p className="eyebrow reveal">Contact</p>
             <h1 className="display reveal mt-5 text-[clamp(2.5rem,5.6vw,4.2rem)]" style={{ "--d": "60ms" } as React.CSSProperties}>
-              Let&rsquo;s build <span className="accent">something great.</span>
+              Let’s <span className="accent">talk.</span>
             </h1>
             <p className="lede reveal mt-6" style={{ "--d": "120ms" } as React.CSSProperties}>
-              Tell me about your project. You can also reach me directly on WhatsApp or by email.
+              What do you want to build? Tell me who it’s for and what you’d like people to do on your site.
             </p>
+            <a href="#inquiry" className="contact-jump btn btn-primary mt-5">Go to inquiry form ↓</a>
             <div className="reveal mt-8 space-y-5" style={{ "--d": "180ms" } as React.CSSProperties}>
               <WhatsAppActions />
+              <Image src="/dodo-phone.webp" alt="" width={1254} height={1254} unoptimized />
               <ScopeEstimator />
             </div>
           </div>

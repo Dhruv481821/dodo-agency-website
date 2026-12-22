@@ -1,56 +1,101 @@
-import { HeroShowcase } from "@/components/home/HeroShowcase";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { GlassShapes } from "@/components/ui/GlassShapes";
-import { primaryCta } from "@/config/navigation";
-import { projects } from "@/config/projects";
+"use client";
 
-/** Stats are facts about this site, not marketing metrics. The count comes from the actual project list. */
-const stats = [
-  { value: String(projects.length), label: "projects", note: "Built and shown in the portfolio" },
-  { value: "Direct", label: "contact", note: "Work directly with the developer" },
-  { value: "Custom", label: "quotes", note: "Pricing based on your requirements" },
-] as const;
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { primaryCta } from "@/config/navigation";
+import "./landing.css";
+
+function Portrait() {
+  const face = useRef<HTMLDivElement>(null);
+  const near = useRef<SVGGElement>(null);
+  const far = useRef<SVGGElement>(null);
+
+  useEffect(() => {
+    const portrait = face.current!;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    let frame = 0, x = 0, y = 0, tx = 0, ty = 0;
+    function animate() {
+      x += (tx - x) * .18;
+      y += (ty - y) * .18;
+      near.current?.setAttribute("transform", `translate(${x * 29} ${y * 16 - x * 6})`);
+      far.current?.setAttribute("transform", `translate(${x * 6} ${y * 5 - x * 3})`);
+      frame = Math.abs(x - tx) + Math.abs(y - ty) > .001 ? requestAnimationFrame(animate) : 0;
+    }
+    function look(event?: PointerEvent) {
+      const box = portrait.getBoundingClientRect();
+      if (box.bottom < 0) return;
+      const dx = event ? event.clientX - box.left - box.width * .565 : 0;
+      const dy = event ? event.clientY - box.top - box.height * .30 : 0;
+      const distance = Math.hypot(dx, dy, box.width * .13);
+      tx = motion.matches ? dx / distance : 0;
+      ty = motion.matches ? dy / distance : 0;
+      if (!frame) frame = requestAnimationFrame(animate);
+    }
+    const reset = () => look();
+    window.addEventListener("pointermove", look);
+    document.addEventListener("pointerleave", reset);
+    motion.addEventListener("change", reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", look);
+      document.removeEventListener("pointerleave", reset);
+      motion.removeEventListener("change", reset);
+    };
+  }, []);
+
+  return (
+    <div ref={face} className="portrait" aria-hidden="true">
+      <Image src="/dodo.webp" alt="" width={1254} height={1254} unoptimized preload />
+      <svg viewBox="0 0 1254 1254">
+        <defs>
+          <clipPath id="near-eye"><path d="M650 429 Q636 396 657 363 Q673 335 715 332 Q763 326 772 379 Q769 391 732 399 Q682 410 650 429Z" /></clipPath>
+          <clipPath id="far-eye"><path d="M454 436 Q447 418 466 401 Q473 400 472 417Z" /></clipPath>
+          <radialGradient id="sclera" cx=".46" cy=".52" r=".56">
+            <stop stopColor="#fffaf5"/><stop offset=".67" stopColor="#edd9ca"/><stop offset="1" stopColor="#835339"/>
+          </radialGradient>
+          <radialGradient id="iris">
+            <stop offset=".43" stopColor="#1b0903"/><stop offset=".72" stopColor="#894015"/><stop offset="1" stopColor="#170a04"/>
+          </radialGradient>
+          <linearGradient id="lid" x2="0" y2="1">
+            <stop stopColor="#210a01" stopOpacity=".93"/><stop offset=".43" stopColor="#230b02" stopOpacity="0"/>
+            <stop offset="1" stopColor="#73340e" stopOpacity=".2"/>
+          </linearGradient>
+          <g id="pupil">
+            <ellipse rx="39" ry="43" fill="url(#iris)"/>
+            {Array.from({length: 74}, (_, i) => (
+              <path key={i} transform={`rotate(${i * 137})`} d={`M0 22 l2 ${8 + i % 10}`} stroke={i % 2 ? "#ffb357" : "#200800"} opacity=".26"/>
+            ))}
+            <ellipse rx="21" ry="24" fill="#0b0605"/>
+            <ellipse cx="-13" cy="-17" rx="5" ry="3.5" fill="white"/>
+            <circle cx="-6" cy="-20" r="1.7" fill="white"/>
+          </g>
+        </defs>
+        <g clipPath="url(#near-eye)">
+          <path fill="url(#sclera)" d="M638 329h137v107H638z"/>
+          <g ref={near}><use href="#pupil" transform="translate(710 378) rotate(-22)"/></g>
+          <path fill="url(#lid)" d="M638 329h137v107H638z"/>
+          <ellipse cx="681" cy="365" rx="17" ry="4" transform="rotate(-24 681 365)" fill="white" opacity=".58"/>
+        </g>
+        <g clipPath="url(#far-eye)">
+          <path fill="#e6c8ac" d="M447 398h27v40h-27z"/>
+          <g ref={far}><use href="#pupil" transform="translate(463 419) rotate(22) scale(.29 .53)"/></g>
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 export function HomeHero() {
-  const showcaseItems = projects.filter((project) => project.featured).slice(0, 4);
   return (
-    <section aria-labelledby="hero-title" className="page-bg relative overflow-hidden">
-      <GlassShapes variant="hero" className="-right-24 -top-16 hidden h-[115%] w-[52rem] opacity-70 lg:block" />
-      <div className="container-x relative grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-24">
-        <div className="min-w-0 lg:col-span-6">
-          <p className="eyebrow reveal">Independent web studio</p>
-          <h1
-            id="hero-title"
-            className="display reveal mt-5 text-[clamp(2.7rem,6.6vw,4.9rem)]"
-            style={{ "--d": "60ms" } as React.CSSProperties}
-          >
-            Digital products for <span className="accent">ambitious businesses.</span>
-          </h1>
-          <p className="lede reveal mt-6" style={{ "--d": "120ms" } as React.CSSProperties}>
-            I design, build and maintain websites and web applications around what your business needs.
-          </p>
-          <div className="reveal mt-8 flex flex-wrap gap-3" style={{ "--d": "180ms" } as React.CSSProperties}>
-            <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
-            <ButtonLink href="/work" variant="ghost">
-              See my work
-            </ButtonLink>
-          </div>
-          <dl className="reveal mt-12 grid max-w-xl grid-cols-3 gap-4" style={{ "--d": "240ms" } as React.CSSProperties}>
-            {stats.map((item) => (
-              <div key={item.value}>
-                <dt className="text-xl font-bold tracking-tight text-fg sm:text-2xl">
-                  {item.value} <span className="font-semibold text-fg/80">{item.label}</span>
-                </dt>
-                <dd className="mt-1 text-xs leading-snug text-muted sm:text-[0.8rem]">{item.note}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="relative min-w-0 lg:col-span-6">
-          <HeroShowcase items={showcaseItems} />
-        </div>
+    <section aria-labelledby="hero-title" className="dodo-hero">
+      <Portrait />
+      <div className="hero-copy">
+        <h1 id="hero-title">Websites that<br/>feel like<br/>your brand.</h1>
+        <p>Custom web design and development by Dhruv Sharma.</p>
+        <Link className="project-start" href={primaryCta.href}>{primaryCta.label} <span>↗</span></Link>
       </div>
+      <a className="hero-scroll" href="#work"><span>↓</span> Scroll</a>
     </section>
   );
 }

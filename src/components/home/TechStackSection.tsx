@@ -33,17 +33,17 @@ const standards: readonly { icon: IconName; title: string; text: string }[] = [
 
 export function TechStackSection() {
   return (
-    <section aria-labelledby="stack-title" className="section bg-white">
+    <section aria-labelledby="stack-title" className="section toolkit">
       <div className="container-x">
         <div className="card overflow-hidden p-6 sm:p-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <p className="eyebrow">Engineering &amp; stack</p>
+              <p className="eyebrow">Under the hood</p>
               <h2 id="stack-title" className="h2 mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">
-                Modern tools, proven fundamentals.
+                Built for everyday use.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                Every project is built with widely supported open-source technologies — no proprietary lock-in or fragile page builders.
+                I use widely supported tools so another developer can pick up the code and keep your site running.
               </p>
               <ul aria-label="Core technologies" className="mt-6 flex flex-wrap gap-2">
                 {technologies.map((tech) => (

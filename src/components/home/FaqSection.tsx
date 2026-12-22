@@ -10,7 +10,7 @@ export const faqs = [
   {
     question: "How long does a project take?",
     answer:
-      "It depends on scope, content and how quickly feedback arrives. No fixed turnaround is promised; the timeline for your project is set out in its proposal.",
+      "It depends on scope, content and how quickly feedback arrives. Your proposal includes a timeline based on those details.",
   },
   {
     question: "How do payments work?",
@@ -36,12 +36,12 @@ export const faqs = [
 
 export function FaqSection() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section bg-tint/60">
+    <section id="faq" aria-labelledby="faq-title" className="section questions">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-4">
           <p className="eyebrow">FAQ</p>
           <h2 id="faq-title" className="h2 mt-4">
-            Questions, answered plainly.
+            Good to know.
           </h2>
           <p className="mt-4 text-muted">
             More questions?{" "}

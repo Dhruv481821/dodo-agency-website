@@ -15,16 +15,16 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="Engineering notes"
+        art="notes" eyebrow="Engineering journal"
         title={
           <>
-            Notes from <span className="accent">real builds.</span>
+            Studio <span className="accent">notes.</span>
           </>
         }
-        description="Short technical write-ups on architecture, local AI inference, security defaults, and shipping software cleanly."
+        description="What I learned building apps, running AI models locally and choosing how to structure the code."
       />
       <section aria-label="Articles" className="container-x py-12 sm:py-16">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="journal">
           {posts.map((post) => (
             <article key={post.slug} className="card card-lift relative flex flex-col p-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-accent">
