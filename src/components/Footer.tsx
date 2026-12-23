@@ -41,7 +41,7 @@ export function Footer() {
         <nav aria-label="Footer" className="md:col-span-3">
           <p className="eyebrow">Explore</p>
           <ul className="mt-4 space-y-2.5">
-            {navItems.map((item) => (
+            {[...navItems, { href: "/blog", label: "Notes" }].map((item) => (
               <li key={item.href}>
                 <Link className={linkClass} href={item.href}>
                   {item.label}

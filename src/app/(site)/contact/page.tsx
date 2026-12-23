@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon, type IconName } from "@/components/Icon";
 import { ScopeEstimator } from "@/components/ScopeEstimator";
 import { WhatsAppActions } from "@/components/WhatsAppActions";
 import { siteConfig } from "@/config/site";
+import { estimate } from "@/config/pricing";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -18,7 +20,9 @@ const reassurance: readonly { icon: IconName; title: string; text: string }[] = 
   { icon: "lock", title: "No commitment", text: "Sending an inquiry only starts a conversation." },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { plan, extras } = await searchParams;
+  const quote = typeof plan === "string" ? estimate(plan, typeof extras === "string" ? extras.split(",") : []) : null;
   return (
     <>
       <section className="contact-layout">
@@ -35,7 +39,7 @@ export default function ContactPage() {
             <div className="reveal mt-8 space-y-5" style={{ "--d": "180ms" } as React.CSSProperties}>
               <WhatsAppActions />
               <Image src="/dodo-phone.webp" alt="" width={1254} height={1254} unoptimized />
-              <ScopeEstimator />
+              {quote ? <Link className="btn btn-ghost" href="/#pricing">Change package</Link> : <ScopeEstimator />}
             </div>
           </div>
 
@@ -51,7 +55,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <div className="mt-6">
-                <ContactForm />
+                <ContactForm key={quote?.summary} initialType={quote?.plan.type} initialDetails={quote?.summary} />
               </div>
             </div>
           </div>

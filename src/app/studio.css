@@ -212,3 +212,8 @@ article.page-bg .display { font-size:clamp(2.75rem,5.2vw,5.4rem); line-height:1.
   body { cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='8' stroke='%23ed3807' stroke-width='2' fill='white' fill-opacity='.42'/%3E%3C/svg%3E") 12 12, auto; }
   a[href] { cursor:pointer; }
 }
+
+#pricing article[data-picked="true"] { outline: 2px solid currentColor; outline-offset: 3px; }
+#pricing article button[aria-pressed="true"] { background: #bd350d; }
+#pricing article:hover { transform: none; }
+.quote-panel { border: 1px solid var(--color-line); border-radius: 2rem; padding: clamp(1.2rem, 3vw, 3rem); }

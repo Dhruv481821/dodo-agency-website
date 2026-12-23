@@ -5,7 +5,7 @@ export const faqs = [
   {
     question: "How much does a website cost?",
     answer:
-      "There is no price list. Every project is quoted individually once your requirements are clear. The budget range in the contact form is optional and only helps shape a realistic proposal.",
+      "Use the pricing calculator on the homepage to estimate a website package. I confirm the final price and timeline in a written proposal. Web apps, stores and maintenance are quoted separately.",
   },
   {
     question: "How long does a project take?",

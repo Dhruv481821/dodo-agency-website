@@ -24,10 +24,10 @@ const emptyValues: InquiryFormValues = {
   faxNumber: "",
 };
 
-export function ContactForm() {
+export function ContactForm({ initialType = "", initialDetails = "" }: { initialType?: "landing-page" | "business-website" | ""; initialDetails?: string }) {
   const [delivery, setDelivery] = useState<"idle" | "sending" | "sent">("idle");
   const busy = useRef(false);
-  const [values, setValues] = useState<InquiryFormValues>(emptyValues);
+  const [values, setValues] = useState<InquiryFormValues>({ ...emptyValues, projectType: initialType, requirements: initialDetails });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [draft, setDraft] = useState<{ body: string; destination: string; url: string; manual: boolean } | null>(null);
