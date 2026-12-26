@@ -30,6 +30,8 @@ export function Header() {
         <Link href="/" aria-label="Dodo Agency home">dodo</Link>
         <nav aria-label="Primary">
           <a href="#work">Work</a>
+          <Link href="/demos">Demos</Link>
+          <Link href="/videos">Videos</Link>
           <Link href="/about">About</Link>
           <Link href={primaryCta.href}>Contact ↗</Link>
         </nav>

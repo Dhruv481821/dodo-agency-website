@@ -16,13 +16,14 @@ export const metadata: Metadata = {
 
 const reassurance: readonly { icon: IconName; title: string; text: string }[] = [
   { icon: "bolt", title: "I reply as soon as I can", text: "No automatic replies or fixed response times." },
-  { icon: "users", title: "Direct communication", text: "You talk to the developer building your site." },
+  { icon: "users", title: "Direct communication", text: "You talk directly to me throughout your project." },
   { icon: "lock", title: "No commitment", text: "Sending an inquiry only starts a conversation." },
 ];
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { plan, extras } = await searchParams;
+  const { plan, extras, service } = await searchParams;
   const quote = typeof plan === "string" ? estimate(plan, typeof extras === "string" ? extras.split(",") : []) : null;
+  const video = !quote && service === "animated-video";
   return (
     <>
       <section className="contact-layout">
@@ -33,13 +34,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               Let’s <span className="accent">talk.</span>
             </h1>
             <p className="lede reveal mt-6" style={{ "--d": "120ms" } as React.CSSProperties}>
-              Tell me what you’d like to build. Send your inquiry here and I’ll reply by email.
+              {video ? "Tell me about your audience, video length and preferred style. Include a reference link if you have one." : "Tell me what you’d like to build. Send your inquiry here and I’ll reply by email."}
             </p>
             <a href="#inquiry" className="contact-jump btn btn-primary mt-5">Go to inquiry form ↓</a>
             <div className="reveal mt-8 space-y-5" style={{ "--d": "180ms" } as React.CSSProperties}>
               <WhatsAppActions />
               <Image src="/dodo-phone.webp" alt="" width={1254} height={1254} unoptimized />
-              {quote ? <Link className="btn btn-ghost" href="/#pricing">Change package</Link> : <ScopeEstimator />}
+              {quote ? <Link className="btn btn-ghost" href="/#pricing">Change package</Link> : !video && <ScopeEstimator />}
             </div>
           </div>
 
@@ -55,7 +56,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 </p>
               </div>
               <div className="mt-6">
-                <ContactForm key={quote?.summary} initialType={quote?.plan.type} initialDetails={quote?.summary} />
+                <ContactForm key={video ? "video" : quote?.summary} initialType={video ? "animated-video" : quote?.plan.type} initialDetails={quote?.summary} />
               </div>
             </div>
           </div>

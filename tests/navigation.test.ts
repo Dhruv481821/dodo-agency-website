@@ -37,7 +37,7 @@ describe("navigation", () => {
   it("every literal internal link in the source resolves to a route or home section", () => {
     const links = [...allText.matchAll(/href=["'](\/[^"'#?]*)(#[a-z-]+)?["']/g)].map((m) => ({ path: m[1], hash: m[2] }));
     expect(links.length).toBeGreaterThan(5);
-    const routes = new Set(["/", "/work", "/about", "/blog", "/contact", "/thank-you", "/privacy", "/terms", "/admin"]);
+    const routes = new Set(["/", "/work", "/demos", "/videos", "/about", "/blog", "/contact", "/thank-you", "/privacy", "/terms", "/admin"]);
     for (const link of links) {
       if (existsSync(path.join(root, "public", link.path.slice(1)))) continue;
       expect(routes.has(link.path), `unknown route ${link.path}`).toBe(true);

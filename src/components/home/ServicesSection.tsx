@@ -6,12 +6,21 @@ const services: readonly {
   title: string;
   description: string;
   deliverables: readonly string[];
+  link?: { href: string; label: string };
 }[] = [
   {
     icon: "layers",
     title: "Business Websites",
     description: "Fast, responsive company sites and landing pages structured around clear messaging and lead capture.",
     deliverables: ["Custom UI design", "Mobile-first layout", "SEO & metadata"],
+    link: { href: "/demos", label: "Try the website demos" },
+  },
+  {
+    icon: "pen",
+    title: "Animated Videos",
+    description: "I turn your idea into a short animated video, from the first storyboard to the final edit.",
+    deliverables: ["Storyboard", "Animation", "Video export"],
+    link: { href: "/videos", label: "Explore animated videos" },
   },
   {
     icon: "code",
@@ -68,6 +77,7 @@ export function ServicesSection() {
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {service.deliverables.map(item => <li key={item} className="tag">{item}</li>)}
                 </ul>
+                {service.link && <Link className="mt-5 inline-block font-semibold underline underline-offset-4" href={service.link.href}>{service.link.label} ↗</Link>}
               </div>
             </div>
           </details>

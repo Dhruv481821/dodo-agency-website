@@ -13,6 +13,7 @@ export interface Option<V extends string = string> {
 
 export const projectTypeOptions = [
   { value: "business-website", label: "Business website" },
+  { value: "animated-video", label: "Animated video" },
   { value: "ecommerce", label: "E-commerce store" },
   { value: "portfolio", label: "Portfolio website" },
   { value: "landing-page", label: "Landing page" },

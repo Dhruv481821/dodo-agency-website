@@ -24,7 +24,7 @@ const emptyValues: InquiryFormValues = {
   faxNumber: "",
 };
 
-export function ContactForm({ initialType = "", initialDetails = "" }: { initialType?: "landing-page" | "business-website" | ""; initialDetails?: string }) {
+export function ContactForm({ initialType = "", initialDetails = "" }: { initialType?: InquiryFormValues["projectType"]; initialDetails?: string }) {
   const [delivery, setDelivery] = useState<"idle" | "sending" | "sent">("idle");
   const busy = useRef(false);
   const [values, setValues] = useState<InquiryFormValues>({ ...emptyValues, projectType: initialType, requirements: initialDetails });
@@ -191,7 +191,9 @@ export function ContactForm({ initialType = "", initialDetails = "" }: { initial
               onChange={(e) => update("requirements", e.target.value)}
               aria-invalid={Boolean(errors.requirements)}
               aria-describedby={describedBy("requirements")}
-              placeholder="Describe your project: pages, features, goals and anything else that helps."
+              placeholder={values.projectType === "animated-video"
+                ? "Share your message, preferred length, deadline and any reference videos."
+                : "Describe your project: pages, features, goals and anything else that helps."}
               required
             />
             <p className="mt-1 text-right text-xs text-muted">{values.requirements.length} / 3000</p>
