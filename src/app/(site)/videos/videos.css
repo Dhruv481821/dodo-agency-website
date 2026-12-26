@@ -1,6 +1,9 @@
 .film { --ink:#290f26; --lilac:#e8d8ff; --peach:#ff996c; }
 .film button { cursor:pointer }
-.screening-track { height:calc(220svh - var(--header-h)); background:#100921 }
+.screening-track {
+  --rise:clamp(52px,min(14vw,18svh),240px);
+  height:calc(220svh - var(--header-h)); background:#100921;
+}
 .screening {
   position:sticky; top:var(--header-h); isolation:isolate; overflow:clip; display:grid; place-items:center;
   height:calc(100svh - var(--header-h)); min-height:340px; color:white;
@@ -42,6 +45,49 @@
   .screening-track { height:auto }
   .screening { position:relative; top:0 }
   .screening canvas,.film-tile img,.film-btn { transition:none }
+}
+/* The film edge rises only as the sticky tunnel releases, in both scroll directions. */
+.film .screening .film-channel { bottom:calc(4% + var(--rise)) }
+@media(min-width:701px) and (min-height:531px) {
+  .film .screening .film-channel { --rise:clamp(42px,min(11vw,14svh),190px) }
+}
+@media(max-height:530px) {
+  .screening-track { --rise:40px }
+  .screening-copy { translate:0 -1rem }
+  .film .screening .film-channel { bottom:calc(1% + var(--rise)) }
+}
+.film-horizon {
+  position:absolute; pointer-events:none; inset:auto 0 -1px; width:100%; height:var(--rise);
+  transform-origin:center bottom;
+}
+.film #styles { position:relative; background:var(--color-bg); padding-top:clamp(2rem,4vw,5rem) }
+@keyframes reel-lift {
+  from { translate:0 var(--rise) }
+  to { translate:0 0 }
+}
+@keyframes reel-feed {
+  from { stroke-dashoffset:0 }
+  to { stroke-dashoffset:-152 }
+}
+@keyframes reel-curve {
+  from { transform:scaleY(0) }
+  to { transform:scaleY(1) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .screening-track { view-timeline:--screening block; view-timeline-inset:0 }
+    .film-horizon,.screening .film-channel {
+      animation:reel-lift cubic-bezier(.22,.68,.32,1) both;
+      animation-timeline:--screening;
+      animation-range:exit 0% exit 55%;
+    }
+    .film-horizon { animation-name:reel-curve }
+    .film-horizon [stroke-dasharray] {
+      animation:reel-feed linear both;
+      animation-timeline:--screening;
+      animation-range:exit 0% exit 100%;
+    }
+  }
 }
 .film-label,.film small { font-size:.75rem; font-weight:600; line-height:1.5; letter-spacing:.08em; display:block }
 .film-label { text-transform:uppercase; display:flex; align-items:center; gap:.7rem }

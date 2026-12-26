@@ -208,6 +208,25 @@ export function ScreeningTunnel() {
           <span aria-hidden="true">▶</span>
           <span>{videos.channel.name} ↗<small>Made by Dodo Agency</small></span>
         </a>
+        <svg className="film-horizon" aria-hidden="true" viewBox="0 0 1200 160" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="rim">
+              <stop stopColor="#ae93ff" />
+              <stop offset=".5" stopColor="#ffe3bf" />
+              <stop offset="1" stopColor="#ff96be" />
+            </linearGradient>
+            <linearGradient id="paper" x2="0" y2="1">
+              <stop stopColor="var(--color-tint)" />
+              <stop offset=".95" stopColor="var(--color-bg)" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#paper)" d="M0 140 Q600 -68 1200 140 V160 H0Z" />
+          <g fill="none" stroke="url(#rim)">
+            <path strokeWidth="2" d="M0 140 Q600 -68 1200 140" />
+            <path strokeWidth="6" strokeDasharray="10 9" d="M0 126 Q600 -82 1200 126" />
+            <path opacity=".6" d="M0 112 Q600 -96 1200 112" />
+          </g>
+        </svg>
       </header>
     </div>
   );

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ScreeningTunnel } from "./ScreeningTunnel";
-import { videoPacks } from "@/config/videos";
+import { videoPacks, videoQuantity } from "@/config/videos";
 import { galleryUrl, styleImage, videoStyles } from "@/config/video-styles";
 
 const categories = Array.from(new Set(videoStyles.map(style => style.category)));
@@ -84,7 +84,7 @@ export function VideoStudio() {
       <section id="packages" className="film-section film-packs">
         <p className="film-label">02 / Video packages</p>
         <h2>Plan your film.</h2>
-        <p>Starting prices in INR for one Full HD video in a single aspect ratio. I’ll confirm the scope, delivery date and final price before work begins.</p>
+        <p>Each video comes in one aspect ratio. I’ll confirm the scope, delivery date and final price before work begins.</p>
         {selected && <div className="film-selected">Your reference · {selected.name} <a href="#styles">Change</a>
           <button onClick={() => setChoice("")}>Remove</button></div>}
         <div className="film-grid">
@@ -92,7 +92,10 @@ export function VideoStudio() {
             <article key={pack.id} className="film-pack">
               <h3>{pack.name}</h3>
               <p>{pack.duration}</p>
-              <strong><small>From </small>{pack.price}</strong>
+              <strong>
+                <small>From </small>{pack.price}
+                <span className="mt-1 block text-base font-semibold tracking-normal">{videoQuantity(pack.videoCount)} included</span>
+              </strong>
               <ul>{pack.features.map(item => <li key={item}>{item}</li>)}</ul>
               <Link className="film-btn" href={inquiry + "&pack=" + pack.id + (choice ? "&style=" + choice : "") + "#inquiry"}>Request {pack.name} ↗</Link>
             </article>
