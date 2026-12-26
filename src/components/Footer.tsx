@@ -2,11 +2,15 @@ import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { navItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { videos } from "@/config/videos";
 import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact-links";
 
+const agencyEmail = "dodoagency570@gmail.com";
+const footerSocials = [...siteConfig.social, { label: "YouTube", url: videos.channel.url }];
+
 export function Footer() {
-  const mailto = buildMailtoUrl(siteConfig.contact.email);
-  const securityMailto = buildMailtoUrl(siteConfig.contact.email, "Security report");
+  const mailto = buildMailtoUrl(agencyEmail);
+  const securityMailto = buildMailtoUrl(agencyEmail, "Security report");
   const whatsapp = buildWhatsAppUrl(siteConfig.contact.whatsappNumber);
   const year = new Date().getFullYear();
 
@@ -18,15 +22,13 @@ export function Footer() {
             <Link href="/" aria-label={`${siteConfig.name} home`}>
               <Wordmark />
             </Link>
-            {siteConfig.social.length > 0 && (
-              <ul aria-label="Social links" className="flex flex-wrap gap-x-4">
-                {siteConfig.social.map(({ label, url }) => (
-                  <li key={label}>
-                    <a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ul aria-label="Social links" className="flex flex-wrap gap-x-4">
+              {footerSocials.map(({ label, url }) => (
+                <li key={label}>
+                  <a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav aria-label="Footer">
@@ -43,7 +45,7 @@ export function Footer() {
             <div className="footer-contact">
               <Link href="/contact">Contact form</Link>
               {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}
-              {mailto && <a href={mailto}>{siteConfig.contact.email}</a>}
+              {mailto && <a href={mailto}>{agencyEmail}</a>}
             </div>
           </div>
         </div>
