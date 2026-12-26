@@ -11,6 +11,28 @@ const categories = Array.from(new Set(videoStyles.map(style => style.category)))
 const batch = 9;
 const inquiry = "/contact?service=animated-video";
 
+function PackageGrid({ monthly, choice }: { monthly: boolean; choice: string }) {
+  return (
+    <div className="film-grid">
+      {videoPacks.filter(pack => pack.monthly === monthly).map(pack => (
+        <article key={pack.id} className="film-pack" data-pack={pack.id}>
+          <h3>{pack.name}</h3>
+          <p>{pack.duration}</p>
+          <strong>
+            <small>From </small>{pack.price}
+            {monthly && <span className="text-base font-medium tracking-normal"> / month</span>}
+            <span className="mt-1 block text-base font-semibold tracking-normal">
+              {videoQuantity(pack.videoCount)} {monthly ? "per month" : "included"}
+            </span>
+          </strong>
+          <ul>{pack.features.map(item => <li key={item}>{item}</li>)}</ul>
+          <Link className="film-btn" href={inquiry + "&pack=" + pack.id + (choice ? "&style=" + choice : "") + "#inquiry"}>Request {pack.name} ↗</Link>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function VideoStudio() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -85,22 +107,17 @@ export function VideoStudio() {
         <p className="film-label">02 / Video packages</p>
         <h2>Plan your film.</h2>
         <p>Each video comes in one aspect ratio. I’ll confirm the scope, delivery date and final price before work begins.</p>
+        <nav className="my-6 flex flex-wrap gap-3" aria-label="Video pricing">
+          <a className="film-btn" href="#monthly">Monthly packages ↓</a>
+          <a className="film-btn outline-btn" href="#single">Single videos &amp; 3D ↓</a>
+        </nav>
         {selected && <div className="film-selected">Your reference · {selected.name} <a href="#styles">Change</a>
           <button onClick={() => setChoice("")}>Remove</button></div>}
-        <div className="film-grid">
-          {videoPacks.map(pack => (
-            <article key={pack.id} className="film-pack">
-              <h3>{pack.name}</h3>
-              <p>{pack.duration}</p>
-              <strong>
-                <small>From </small>{pack.price}
-                <span className="mt-1 block text-base font-semibold tracking-normal">{videoQuantity(pack.videoCount)} included</span>
-              </strong>
-              <ul>{pack.features.map(item => <li key={item}>{item}</li>)}</ul>
-              <Link className="film-btn" href={inquiry + "&pack=" + pack.id + (choice ? "&style=" + choice : "") + "#inquiry"}>Request {pack.name} ↗</Link>
-            </article>
-          ))}
-        </div>
+        <h2 id="monthly" className="pack-heading">Monthly packages</h2>
+        <p>Choose a monthly batch of social clips or 2D explainers. <a className="underline" href="#single">Cinematic 3D is quoted separately per shot.</a></p>
+        <PackageGrid monthly choice={choice} />
+        <h2 id="single" className="pack-heading">Single videos &amp; 3D</h2>
+        <PackageGrid monthly={false} choice={choice} />
         <details open>
           <summary>What affects a cinematic 3D quote?</summary>
           <p>Each shot needs its own lighting, camera tests and render time. I’ll send a low-resolution preview for approval. New models, simulations, extra shots, 4K exports and changes that require another final render are priced separately.</p>

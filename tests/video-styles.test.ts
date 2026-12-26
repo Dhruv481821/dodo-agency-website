@@ -17,4 +17,16 @@ describe("animation catalog", () => {
   it("uses unique package IDs for inquiries", () => {
     expect(new Set(videoPacks.map(pack => pack.id)).size).toBe(videoPacks.length);
   });
+
+  it("offers multi-video monthly packages and keeps cinematic pricing per shot", () => {
+    const monthly = videoPacks.filter(pack => pack.monthly);
+    expect(monthly.length).toBeGreaterThan(1);
+    for (const pack of monthly) {
+      expect(pack.videoCount).toBeGreaterThan(1);
+      expect(pack.name).not.toMatch(/3D|cinematic/i);
+    }
+    expect(videoPacks.find(pack => pack.id === "cinematic")).toMatchObject({
+      monthly: false, price: "₹35,000", videoCount: 1,
+    });
+  });
 });
