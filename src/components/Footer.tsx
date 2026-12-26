@@ -22,7 +22,7 @@ export function Footer() {
             <Link href="/" aria-label={`${siteConfig.name} home`}>
               <Wordmark />
             </Link>
-            <ul aria-label="Social links" className="flex flex-wrap gap-x-4">
+            <ul aria-label="Social links" className="flex flex-wrap gap-x-4 whitespace-nowrap">
               {footerSocials.map(({ label, url }) => (
                 <li key={label}>
                   <a href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>

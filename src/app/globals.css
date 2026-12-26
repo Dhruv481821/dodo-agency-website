@@ -49,6 +49,43 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep the browser's own touch and high-contrast scroll controls. */
+@media (pointer: fine) and (forced-colors: none) {
+  html {
+    --scroll-track: #fae9dc;
+    --scroll-thumb: #ba3b18;
+    --scroll-tip: #802c55;
+  }
+  html[data-theme="dark"] {
+    --scroll-track: #310c2c;
+    --scroll-thumb: #ff9968;
+    --scroll-tip: #ea84a7;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar { width: 12px; height: 12px; }
+    html::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-corner { background: var(--scroll-track); }
+    html::-webkit-scrollbar-button { display: none; }
+    html::-webkit-scrollbar-thumb {
+      min-height: 44px;
+      border: 3px solid var(--scroll-track);
+      border-radius: 999px;
+      background: linear-gradient(var(--scroll-thumb), var(--scroll-tip));
+    }
+    html::-webkit-scrollbar-thumb:hover {
+      border-width: 2px;
+      background: var(--scroll-thumb);
+    }
+    html::-webkit-scrollbar-thumb:active { background: var(--scroll-tip); }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      scrollbar-width: thin;
+    }
+  }
+}
+
 body {
   min-height: 100vh;
   background: var(--color-bg);
