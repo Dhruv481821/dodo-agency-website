@@ -8,8 +8,8 @@ html:has(.dodo-hero) { scroll-padding-top: 0; }
 .portrait-nav nav { display:flex; gap:2.6vw; font-size:clamp(14px,1.4vw,32px); letter-spacing:-.04em; }
 .portrait-nav nav a { padding-block:12px; }
 @media (max-width: 520px) {
-  header.portrait-nav nav { gap: 3vw; font-size: clamp(12px,3.25vw,16px); }
-  header.portrait-nav nav a[href="/about"] { display:none; }
+  header.portrait-nav > a { font-size:clamp(26px,8vw,36px); }
+  header.portrait-nav nav { gap:2.4vw; font-size:clamp(12px,3.35vw,16px); white-space:nowrap; }
 }
 .portrait-nav nav a:hover, .hero-scroll:hover { color:#bd3107; }
 .dodo-hero {

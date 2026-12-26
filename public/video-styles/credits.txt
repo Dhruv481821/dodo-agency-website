@@ -1,0 +1,396 @@
+Style reference credits
+
+Lemo-Opuscar by Lemomo (LemoLab), © 2026 SecondFirst Pty Ltd, trading as LemoLab.
+https://github.com/lemomo-ai/lemo-opuscar
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Unmodified gallery thumbnails (renamed). Mascot Screencast illustration by Dodo Agency.
+Additional material and contributors by style follow. See linked credits for individual sources.
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Caption News
+https://lemomo-ai.github.io/lemo-opuscar/styles/caption-news/
+["2026 Lemomo (LemoLab)", "Altena TV (A-TV)", "Phonon.b", "Martin J. Calabrese", "Midsummer Bees",
+                          "vastateparksstaff (Virginia State Parks)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND CC-BY-3.0 AND CC-BY-2.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/caption-news/demo/CREDITS
+
+1920s Newsreel
+https://lemomo-ai.github.io/lemo-opuscar/styles/newsreel/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/newsreel/demo/CREDITS
+
+Live Countdown Split-screen
+https://lemomo-ai.github.io/lemo-opuscar/styles/countdown/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/countdown/demo/CREDITS
+
+City Symphony
+https://lemomo-ai.github.io/lemo-opuscar/styles/city-symphony/
+["2026 Lemomo (LemoLab)", "Scott Herder", "David Schwab", "Longfellow Films", "Joe Cavallini", "350.org",
+                          "Branded Cities", "Steven Kelley", "Jason Eppink", "Sunny Ripert"]
+SPDX-License-Identifier = "CC-BY-4.0 AND CC-BY-3.0 AND CC-BY-2.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/city-symphony/demo/CREDITS
+
+Visual Investigation
+https://lemomo-ai.github.io/lemo-opuscar/styles/visual-investigation/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/visual-investigation/demo/CREDITS
+
+Constructivist Montage
+https://lemomo-ai.github.io/lemo-opuscar/styles/kino-montage/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/kino-montage/demo/CREDITS
+
+Sports Telestrator
+https://lemomo-ai.github.io/lemo-opuscar/styles/telestrator/
+["2026 Lemomo (LemoLab)", "beIN SPORTS Türkiye", "Thomas Rodenbücher"]
+SPDX-License-Identifier = "CC-BY-4.0 AND CC-BY-3.0 AND CC-BY-2.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/telestrator/demo/CREDITS
+
+Broadcast News Package
+https://lemomo-ai.github.io/lemo-opuscar/styles/news-package/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/news-package/demo/CREDITS
+
+Crayon Picture Book
+https://lemomo-ai.github.io/lemo-opuscar/styles/crayon-book/
+
+Watercolor Brush
+https://lemomo-ai.github.io/lemo-opuscar/styles/watercolor/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/watercolor/demo/CREDITS
+
+Impasto Oil Painting
+https://lemomo-ai.github.io/lemo-opuscar/styles/impasto/
+
+Urban Sketch · Pen & Wash
+https://lemomo-ai.github.io/lemo-opuscar/styles/urban-sketch/
+
+Colored-Pencil Science Illustration
+https://lemomo-ai.github.io/lemo-opuscar/styles/colored-pencil/
+
+One-line Drawing
+https://lemomo-ai.github.io/lemo-opuscar/styles/one-line/
+
+Whiteboard Explainer
+https://lemomo-ai.github.io/lemo-opuscar/styles/whiteboard/
+
+Chalkboard
+https://lemomo-ai.github.io/lemo-opuscar/styles/chalkboard/
+
+Sketchnote
+https://lemomo-ai.github.io/lemo-opuscar/styles/sketchnote/
+
+Stick-figure Explainer
+https://lemomo-ai.github.io/lemo-opuscar/styles/stick-explainer/
+
+Tablet Sketch Explainer
+https://lemomo-ai.github.io/lemo-opuscar/styles/ipad-sketch/
+
+Marker on Paper
+https://lemomo-ai.github.io/lemo-opuscar/styles/marker-paper/
+
+Chinese Ink Wash
+https://lemomo-ai.github.io/lemo-opuscar/styles/ink-wash/
+
+Shadow Puppetry
+https://lemomo-ai.github.io/lemo-opuscar/styles/shadow-puppet/
+
+Ukiyo-e
+https://lemomo-ai.github.io/lemo-opuscar/styles/ukiyoe/
+
+Red Paper-cut
+https://lemomo-ai.github.io/lemo-opuscar/styles/papercut-red/
+
+Paper-cut Lightbox
+https://lemomo-ai.github.io/lemo-opuscar/styles/paper-lantern/
+
+Stained Glass
+https://lemomo-ai.github.io/lemo-opuscar/styles/stained-glass/
+
+Gilded Illumination
+https://lemomo-ai.github.io/lemo-opuscar/styles/gilded-illumination/
+
+Risograph Print
+https://lemomo-ai.github.io/lemo-opuscar/styles/risograph/
+
+Halftone Dossier
+https://lemomo-ai.github.io/lemo-opuscar/styles/halftone-dossier/
+
+Woodcut Print
+https://lemomo-ai.github.io/lemo-opuscar/styles/woodcut/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/woodcut/demo/CREDITS
+
+Copperplate Engraving
+https://lemomo-ai.github.io/lemo-opuscar/styles/engraving/
+
+Silkscreen Travel Poster
+https://lemomo-ai.github.io/lemo-opuscar/styles/silkscreen-poster/
+
+Scratchboard Long Take
+https://lemomo-ai.github.io/lemo-opuscar/styles/printed-long-take/
+
+Pop Art
+https://lemomo-ai.github.io/lemo-opuscar/styles/pop-art/
+
+Vintage Engraving Collage
+https://lemomo-ai.github.io/lemo-opuscar/styles/vintage-collage/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/vintage-collage/demo/CREDITS
+
+Swiss Motion Graphics
+https://lemomo-ai.github.io/lemo-opuscar/styles/swiss-motion/
+
+60s Spy Title Sequence
+https://lemomo-ai.github.io/lemo-opuscar/styles/spy-titles/
+
+Art Deco
+https://lemomo-ai.github.io/lemo-opuscar/styles/art-deco/
+
+Pictogram Motion
+https://lemomo-ai.github.io/lemo-opuscar/styles/pictogram-motion/
+
+Bauhaus Shapes
+https://lemomo-ai.github.io/lemo-opuscar/styles/bauhaus-shapes/
+
+Scale Zoom Explainer
+https://lemomo-ai.github.io/lemo-opuscar/styles/flat-space-explainer/
+
+Text Flash Cuts
+https://lemomo-ai.github.io/lemo-opuscar/styles/text-flash-cuts/
+
+Silhouette Rhythm
+https://lemomo-ai.github.io/lemo-opuscar/styles/silhouette-rhythm/
+
+Blueprint
+https://lemomo-ai.github.io/lemo-opuscar/styles/blueprint/
+
+Isometric Infographic
+https://lemomo-ai.github.io/lemo-opuscar/styles/iso-infographic/
+
+Exploded Teardown
+https://lemomo-ai.github.io/lemo-opuscar/styles/teardown/
+["2026 Lemomo (LemoLab)", "foostan (Corne keyboard, github.com/foostan/crkbd)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/teardown/demo/CREDITS
+
+Line-Art Cutaway
+https://lemomo-ai.github.io/lemo-opuscar/styles/hardcore-info/
+
+Color-Coded Mechanism
+https://lemomo-ai.github.io/lemo-opuscar/styles/precise-mechanism/
+
+Instruction Manual Art
+https://lemomo-ai.github.io/lemo-opuscar/styles/instruction-manual/
+
+Pen Plotter
+https://lemomo-ai.github.io/lemo-opuscar/styles/pen-plotter/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/pen-plotter/demo/CREDITS
+
+Assembly-Line Diagram
+https://lemomo-ai.github.io/lemo-opuscar/styles/assembly-line-diagram/
+
+1930s Rubber Hose Cartoon
+https://lemomo-ai.github.io/lemo-opuscar/styles/rubber-hose/
+
+80s Cel Anime
+https://lemomo-ai.github.io/lemo-opuscar/styles/cel-anime-80s/
+
+Sci-Fi Sitcom Toon
+https://lemomo-ai.github.io/lemo-opuscar/styles/scifi-toon/
+
+Mid-century Cartoon
+https://lemomo-ai.github.io/lemo-opuscar/styles/midcentury-toon/
+
+Comic History Cartoon
+https://lemomo-ai.github.io/lemo-opuscar/styles/comic-history/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/comic-history/demo/CREDITS
+
+Manga Panels
+https://lemomo-ai.github.io/lemo-opuscar/styles/manga-panels/
+
+16-bit Pixel RPG
+https://lemomo-ai.github.io/lemo-opuscar/styles/pixel-rpg/
+
+2.5D Pixel Art
+https://lemomo-ai.github.io/lemo-opuscar/styles/hd-2d/
+
+Microgame Frenzy
+https://lemomo-ai.github.io/lemo-opuscar/styles/microgame/
+
+Rhythm Game Show
+https://lemomo-ai.github.io/lemo-opuscar/styles/game-show/
+
+CRT ASCII Terminal
+https://lemomo-ai.github.io/lemo-opuscar/styles/ascii-crt/
+
+1920s Silent Film
+https://lemomo-ai.github.io/lemo-opuscar/styles/silent-film/
+
+Liminal Found Footage
+https://lemomo-ai.github.io/lemo-opuscar/styles/backrooms/
+
+Scratch Film
+https://lemomo-ai.github.io/lemo-opuscar/styles/scratch-film/
+
+Double Exposure
+https://lemomo-ai.github.io/lemo-opuscar/styles/double-exposure/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/double-exposure/demo/CREDITS
+
+Dark Tech Keynote
+https://lemomo-ai.github.io/lemo-opuscar/styles/dark-keynote/
+
+Sci-fi Hologram HUD
+https://lemomo-ai.github.io/lemo-opuscar/styles/hologram-hud/
+
+Tabletop App Flythrough
+https://lemomo-ai.github.io/lemo-opuscar/styles/desktop-flythrough/
+
+Spreadsheet Film
+https://lemomo-ai.github.io/lemo-opuscar/styles/spreadsheet/
+
+1-bit Dither
+https://lemomo-ai.github.io/lemo-opuscar/styles/one-bit-dither/
+
+Circuit Board
+https://lemomo-ai.github.io/lemo-opuscar/styles/circuit-board/
+
+Firefly Pointillism
+https://lemomo-ai.github.io/lemo-opuscar/styles/firefly-pointillism/
+
+Flow-field Wind Lines
+https://lemomo-ai.github.io/lemo-opuscar/styles/flow-field/
+["2026 Lemomo (LemoLab)", "China Meteorological Administration (best track), distributed by NOAA NCEI in IBTrACS v04r01"]
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-IBTrACS AND LicenseRef-PublicDomain AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/flow-field/demo/CREDITS
+
+Oscilloscope Math
+https://lemomo-ai.github.io/lemo-opuscar/styles/oscilloscope-math/
+
+Neon Tubes
+https://lemomo-ai.github.io/lemo-opuscar/styles/neon-tubes/
+
+Brick Toy
+https://lemomo-ai.github.io/lemo-opuscar/styles/brick-toy/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/brick-toy/demo/CREDITS
+
+Paper Pop-up Book
+https://lemomo-ai.github.io/lemo-opuscar/styles/paper-popup/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/paper-popup/demo/CREDITS
+
+Tilt-Shift Miniature
+https://lemomo-ai.github.io/lemo-opuscar/styles/tilt-shift/
+
+Low-poly Isometric Island
+https://lemomo-ai.github.io/lemo-opuscar/styles/lowpoly-island/
+
+Glass Product Render
+https://lemomo-ai.github.io/lemo-opuscar/styles/glass-product/
+
+Memphis Diorama
+https://lemomo-ai.github.io/lemo-opuscar/styles/memphis-diorama/
+["2026 EianLu", "2026 Lemomo (LemoLab)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/memphis-diorama/demo/CREDITS
+
+Isometric People Scene
+https://lemomo-ai.github.io/lemo-opuscar/styles/isometric-picture-book/
+
+Crayon World 3D
+https://lemomo-ai.github.io/lemo-opuscar/styles/crayon-world/
+["2026 2nd1st", "2026 Lemomo (LemoLab)"]
+SPDX-License-Identifier = "CC-BY-4.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/crayon-world/demo/CREDITS
+
+Satellite Briefing
+https://lemomo-ai.github.io/lemo-opuscar/styles/satellite-briefing/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/satellite-briefing/demo/CREDITS
+
+Engineering Briefing Board
+https://lemomo-ai.github.io/lemo-opuscar/styles/briefing-board/
+["2026 Lemomo (LemoLab)", "BAW – Bundesanstalt für Wasserbau", "Russ (\"Bear mountain bridge west II\")"]
+SPDX-License-Identifier = "CC-BY-4.0 AND CC-BY-2.0 AND CC0-1.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/briefing-board/demo/CREDITS
+
+LiDAR Survey
+https://lemomo-ai.github.io/lemo-opuscar/styles/lidar-survey/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/lidar-survey/demo/CREDITS
+
+Under the Microscope
+https://lemomo-ai.github.io/lemo-opuscar/styles/microscope/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/microscope/demo/CREDITS
+
+Archive Light Table
+https://lemomo-ai.github.io/lemo-opuscar/styles/archive-lighttable/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/archive-lighttable/demo/CREDITS
+
+Security X-ray
+https://lemomo-ai.github.io/lemo-opuscar/styles/security-xray/
+
+Radar Sweep Documentary
+https://lemomo-ai.github.io/lemo-opuscar/styles/dark-documentary/
+
+Thermal Camera
+https://lemomo-ai.github.io/lemo-opuscar/styles/thermal-camera/
+
+Data Storytelling
+https://lemomo-ai.github.io/lemo-opuscar/styles/dataviz/
+"2026 Lemomo (LemoLab)"
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/dataviz/demo/CREDITS
+
+Projection-Mapped Model
+https://lemomo-ai.github.io/lemo-opuscar/styles/white-model/
+["2026 Lemomo (LemoLab)", "3DGI and the 3D geoinformation research group, TU Delft (3DBAG)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/white-model/demo/CREDITS
+
+Data Physicalization
+https://lemomo-ai.github.io/lemo-opuscar/styles/data-physical/
+["2026 Lemomo (LemoLab)", "IRENA (2026), processed by Our World in Data"]
+SPDX-License-Identifier = "CC-BY-4.0 AND CC0-1.0"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/data-physical/demo/CREDITS
+
+Transit Map
+https://lemomo-ai.github.io/lemo-opuscar/styles/transit-map/
+
+3D Map Explainer
+https://lemomo-ai.github.io/lemo-opuscar/styles/map-explainer/
+["2026 Lemomo (LemoLab)", "EOX IT Services GmbH (Sentinel-2 cloudless 2016, https://s2maps.eu)",
+                          "Contains modified Copernicus Sentinel data (2016, 2017)",
+                          "OpenStreetMap contributors (shipping lanes)", "Mapzen / Tilezen terrain tiles (AWS Open Data)"]
+SPDX-License-Identifier = "CC-BY-4.0 AND LicenseRef-PublicDomain"
+https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/map-explainer/demo/CREDITS
+
+Blob Simulation
+https://lemomo-ai.github.io/lemo-opuscar/styles/pip-simulation/

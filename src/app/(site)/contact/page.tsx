@@ -7,6 +7,8 @@ import { ScopeEstimator } from "@/components/ScopeEstimator";
 import { WhatsAppActions } from "@/components/WhatsAppActions";
 import { siteConfig } from "@/config/site";
 import { estimate } from "@/config/pricing";
+import { videoPacks } from "@/config/videos";
+import { videoStyles } from "@/config/video-styles";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,9 +23,15 @@ const reassurance: readonly { icon: IconName; title: string; text: string }[] = 
 ];
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { plan, extras, service } = await searchParams;
+  const { plan, extras, service, style, pack } = await searchParams;
   const quote = typeof plan === "string" ? estimate(plan, typeof extras === "string" ? extras.split(",") : []) : null;
   const video = !quote && service === "animated-video";
+  const selectedStyle = videoStyles.find(item => item.id === style);
+  const selectedPack = videoPacks.find(item => item.id === pack);
+  const brief = video ? [
+    selectedPack && `Video package: ${selectedPack.name} (${selectedPack.duration}, from ${selectedPack.price})`,
+    selectedStyle && `Visual reference: ${selectedStyle.name} (${selectedStyle.category})`,
+  ].filter(Boolean).join("\n") : quote?.summary;
   return (
     <>
       <section className="contact-layout">
@@ -56,7 +64,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                 </p>
               </div>
               <div className="mt-6">
-                <ContactForm key={video ? "video" : quote?.summary} initialType={video ? "animated-video" : quote?.plan.type} initialDetails={quote?.summary} />
+                <ContactForm key={video ? "video-" + brief : brief} initialType={video ? "animated-video" : quote?.plan.type} initialDetails={brief} />
               </div>
             </div>
           </div>
