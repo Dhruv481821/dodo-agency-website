@@ -11,11 +11,11 @@ export const videos: {
 
 const singleVideos = [
   {
-    id: "social", name: "Social clip", price: "₹4,999", videoCount: 1, duration: "Up to 15 seconds",
+    id: "social", name: "Social clip", price: "₹1,199", videoCount: 1, duration: "Up to 15 seconds",
     features: ["Text and graphic animation", "Your copy, logo and images", "One layout and one revision"],
   },
   {
-    id: "explainer", name: "2D explainer", price: "₹14,999", videoCount: 1, duration: "Up to 30 seconds",
+    id: "explainer", name: "Custom 2D explainer", price: null, videoCount: 1, duration: "Up to 30 seconds",
     features: ["Storyboard and a style frame", "Up to four illustrated scenes", "Two rounds of edits before export"],
   },
   {
@@ -25,19 +25,17 @@ const singleVideos = [
 ];
 
 const monthlyVideos = [
-  {
-    id: "social-4", name: "Social × 4", price: "₹17,999", videoCount: 4, duration: "Up to 15 seconds each",
-    features: ["Animated text and graphics", "One shared layout using your brand assets", "One revision per clip"],
-  },
-  {
-    id: "social-8", name: "Social × 8", price: "₹33,999", videoCount: 8, duration: "Up to 15 seconds each",
-    features: ["Animated text and graphics", "Two layouts using your brand assets", "One revision per clip"],
-  },
-  {
-    id: "explainer-2", name: "2D explainer × 2", price: "₹26,999", videoCount: 2, duration: "Up to 30 seconds each",
-    features: ["Two storyboards in one visual style", "Up to four illustrated scenes per video", "Two rounds of edits per video"],
-  },
-];
+  { videoCount: 5, price: "₹4,999", layouts: "One branded layout" },
+  { videoCount: 10, price: "₹8,999", layouts: "Two branded layouts" },
+  { videoCount: 20, price: "₹14,999", layouts: "Three branded layouts" },
+].map(({ videoCount, price, layouts }) => ({
+  id: `social-${videoCount}`,
+  name: `Social × ${videoCount}`,
+  price,
+  videoCount,
+  duration: "Up to 15 seconds each",
+  features: ["Animated text and graphics", layouts, "One revision per clip"],
+}));
 
 export const videoPacks = [
   ...singleVideos.map(pack => ({ ...pack, monthly: false })),
@@ -46,4 +44,10 @@ export const videoPacks = [
 
 export function videoQuantity(count: number) {
   return `${count} Full HD video${count === 1 ? "" : "s"}`;
+}
+
+export function videoQuote(pack: (typeof videoPacks)[number]) {
+  const quantity = videoQuantity(pack.videoCount) + (pack.monthly ? " per month" : "");
+  const rate = pack.price ? `from ${pack.price}${pack.monthly ? "/month" : ""}` : "custom quote";
+  return `Video package: ${pack.name} (${quantity}, ${pack.duration}, ${rate})`;
 }

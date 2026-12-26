@@ -7,7 +7,7 @@ import { ScopeEstimator } from "@/components/ScopeEstimator";
 import { WhatsAppActions } from "@/components/WhatsAppActions";
 import { siteConfig } from "@/config/site";
 import { estimate } from "@/config/pricing";
-import { videoPacks, videoQuantity } from "@/config/videos";
+import { videoPacks, videoQuote } from "@/config/videos";
 import { videoStyles } from "@/config/video-styles";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const selectedStyle = videoStyles.find(item => item.id === style);
   const selectedPack = videoPacks.find(item => item.id === pack);
   const brief = video ? [
-    selectedPack && `Video package: ${selectedPack.name} (${videoQuantity(selectedPack.videoCount)}${selectedPack.monthly ? " per month" : ""}, ${selectedPack.duration}, from ${selectedPack.price}${selectedPack.monthly ? "/month" : ""})`,
+    selectedPack && videoQuote(selectedPack),
     selectedStyle && `Visual reference: ${selectedStyle.name} (${selectedStyle.category})`,
   ].filter(Boolean).join("\n") : quote?.summary;
   return (

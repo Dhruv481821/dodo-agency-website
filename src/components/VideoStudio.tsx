@@ -19,7 +19,7 @@ function PackageGrid({ monthly, choice }: { monthly: boolean; choice: string }) 
           <h3>{pack.name}</h3>
           <p>{pack.duration}</p>
           <strong>
-            <small>From </small>{pack.price}
+            {pack.price ? <><small>From </small>{pack.price}</> : <span className="text-3xl tracking-tight">Custom quote</span>}
             {monthly && <span className="text-base font-medium tracking-normal"> / month</span>}
             <span className="mt-1 block text-base font-semibold tracking-normal">
               {videoQuantity(pack.videoCount)} {monthly ? "per month" : "included"}
@@ -114,7 +114,7 @@ export function VideoStudio() {
         {selected && <div className="film-selected">Your reference · {selected.name} <a href="#styles">Change</a>
           <button onClick={() => setChoice("")}>Remove</button></div>}
         <h2 id="monthly" className="pack-heading">Monthly packages</h2>
-        <p>Choose a monthly batch of social clips or 2D explainers. <a className="underline" href="#single">Cinematic 3D is quoted separately per shot.</a></p>
+        <p>Send your copy, logo and images for a month of short social videos. We’ll reuse approved layouts across the batch. <a className="underline" href="#single">Custom 2D explainers and cinematic 3D are priced separately.</a></p>
         <PackageGrid monthly choice={choice} />
         <h2 id="single" className="pack-heading">Single videos &amp; 3D</h2>
         <PackageGrid monthly={false} choice={choice} />
