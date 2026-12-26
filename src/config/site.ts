@@ -1,7 +1,7 @@
 /**
  * Central brand + contact configuration.
  *
- * Edit values via environment variables (see .env.example) rather than in code.
+ * Keep the agency address in sync with the fixed recipient in the EmailJS dashboard.
  * IMPORTANT: Next.js only inlines NEXT_PUBLIC_* variables into browser code when they are
  * referenced as literal `process.env.NEXT_PUBLIC_NAME` expressions, so do not alias `process.env`.
  */
@@ -39,7 +39,7 @@ export const siteConfig = {
     "Custom websites and web applications for growing businesses.",
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   contact: {
-    email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+    email: "dodoagency570@gmail.com",
     /** Digits only, including country code. Empty string means "not configured". */
     whatsappNumber: clean(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER).replace(/\D/g, ""),
     /** Optional Cal.com / Calendly https:// URL for scheduling a discovery call. */

@@ -1,10 +1,10 @@
 import type { InquiryInput } from "@/lib/inquiry-schema";
+import { siteConfig } from "@/config/site";
 
-/** Sends an optional Resend notification when RESEND_API_KEY and INQUIRY_NOTIFY_EMAIL are configured. */
+/** Send optional server-side notifications to the same inbox as the public contact links. */
 export async function sendInquiryNotification(data: InquiryInput): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.INQUIRY_NOTIFY_EMAIL?.trim();
-  if (!apiKey || !to) return;
+  if (!apiKey) return;
 
   const from = process.env.RESEND_FROM_EMAIL?.trim() || "Dodo Studio <onboarding@resend.dev>";
 
@@ -17,7 +17,7 @@ export async function sendInquiryNotification(data: InquiryInput): Promise<void>
       },
       body: JSON.stringify({
         from,
-        to: [to],
+        to: [siteConfig.contact.email],
         reply_to: data.email,
         subject: `New project inquiry: ${data.projectType} — ${data.name}`,
         text: [

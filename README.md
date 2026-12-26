@@ -1,14 +1,12 @@
 # Agency website (configurable)
 
 Next.js 16 (App Router) + TypeScript + Tailwind CSS 4, with a Supabase (Postgres) database for project inquiries.
-Deployed on Vercel. Brand name and contact details are configured with environment variables only.
+Deployed on Vercel. The studio email in `src/config/site.ts` controls email links and optional Resend notifications. Set the same fixed address in the EmailJS template's **To Email** field for direct inquiries.
 
 ## What is real and what is not
-- **Inquiry form → saved in a Supabase database.** The visitor is redirected to `/thank-you` only after the API confirms the save
-  (and the browser could store a short-lived success flag). If the database fails, is unconfigured, or rate limits you, an error is shown
-  instead. Visiting `/thank-you` directly never claims an inquiry was sent.
+- **Inquiry form** sends through EmailJS and confirms acceptance on the contact page. The separate Supabase API is not used by this form.
 - **WhatsApp** → "Continue on WhatsApp" opens a `wa.me` link with a draft message. It does **not** save anything and nothing is sent until you press Send in WhatsApp.
-- **Email** → a plain `mailto:` link. No server-side email is sent (possible later enhancement).
+- **Email** opens a draft. **Send inquiry** uses the template configured in EmailJS.
 - **Work** shows the studio's own projects with real screenshots (captured from local builds) inside CSS device frames. Each screenshot has a provenance caption. There are no clients, testimonials, prices or statistics. Source links appear only for verified repositories (`src/config/projects.ts`).
 - **"Request a call"** opens WhatsApp with a prefilled message. There is no call-booking system.
 - No analytics or tracking.
@@ -39,7 +37,6 @@ Pages are in the `(site)` route group so the 404 page can render without the hea
 | `NEXT_PUBLIC_SITE_TAGLINE` | yes | Short description (optional) |
 | `NEXT_PUBLIC_OWNER_NAME` | yes | Optional. Shown as "run by …" on the home and legal pages; hidden when empty |
 | `NEXT_PUBLIC_SITE_URL` | yes | Final site URL, for SEO/share metadata |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | yes | Shows the email link when set |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | yes | Digits with country code; shows WhatsApp buttons when set |
 | `NEXT_PUBLIC_SOCIAL_*` | yes | Optional https links (LinkedIn, GitHub, Instagram, X) |
 | `SUPABASE_URL` | **no** | Supabase project URL |

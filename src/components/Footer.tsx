@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { videos } from "@/config/videos";
 import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/contact-links";
 
-const agencyEmail = "dodoagency570@gmail.com";
+const agencyEmail = siteConfig.contact.email;
 const footerSocials = [...siteConfig.social, { label: "YouTube", url: videos.channel.url }];
 
 export function Footer() {
