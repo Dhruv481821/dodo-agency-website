@@ -3,50 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { videoPacks, videos } from "@/config/videos";
+import { ScreeningTunnel } from "./ScreeningTunnel";
+import { videoPacks } from "@/config/videos";
 import { galleryUrl, styleImage, videoStyles } from "@/config/video-styles";
 
 const categories = Array.from(new Set(videoStyles.map(style => style.category)));
-const featured = ["paper-lantern", "silhouette-rhythm", "impasto", "hd-2d", "glass-product"]
-  .map(id => videoStyles.find(style => style.id === id)!);
 const batch = 9;
 const inquiry = "/contact?service=animated-video";
-
-function FilmCover() {
-  const [frame, setFrame] = useState(0);
-  const change = (by: number) => setFrame((frame + by + featured.length) % featured.length);
-  return (
-    <header className="film-cover">
-      <div>
-        <p className="film-label"><i /> Dodo Agency &nbsp; / &nbsp; Motion studio</p>
-        <h1>Animated<br /><em>videos.</em></h1>
-        <p className="film-intro">From a hand-drawn story to a cinematic product reveal. Pick a look and I’ll build the film around your idea.</p>
-        <div className="flex flex-wrap gap-3">
-          <a href="#styles" className="film-btn">Explore {videoStyles.length} styles ↓</a>
-          <a href="#packages" className="film-btn outline-btn">View packages</a>
-        </div>
-        <a className="film-channel" href={videos.channel.url} target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">▶</span>
-          <span>{videos.channel.name} ↗<small>Made by Dodo Agency</small></span>
-        </a>
-      </div>
-      <div className="film-stage">
-        <div className="film-deck">
-          {featured.map(({ id }, index) => (
-            <div key={id} className="film-slide" data-depth={(index - frame + featured.length) % featured.length}>
-              <Image src={styleImage(id)} width={960} height={540} alt="" unoptimized preload={index === 0} />
-            </div>
-          ))}
-        </div>
-        <div className="film-controls">
-          <div aria-live="polite"><small>REFERENCE &nbsp; 0{frame + 1} / 0{featured.length}</small>{featured[frame].name}</div>
-          <button type="button" aria-label="Previous featured style" onClick={() => change(-1)}>←</button>
-          <button type="button" aria-label="Next featured style" onClick={() => change(1)}>→</button>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 export function VideoStudio() {
   const [query, setQuery] = useState("");
@@ -63,7 +26,7 @@ export function VideoStudio() {
 
   return (
     <>
-      <FilmCover />
+      <ScreeningTunnel />
       <section id="styles" className="film-section">
         <p className="film-label">01 / Style library</p>
         <h2>Find your look.</h2>
@@ -93,7 +56,7 @@ export function VideoStudio() {
         {limit < results.length && <button className="film-btn more" onClick={() => setLimit(limit + batch)}>Show {Math.min(batch, results.length - limit)} more ↓</button>}
         <footer className="film-credit">
           External references from <a href={galleryUrl}>Lemo-Opuscar</a> by <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemomo (LemoLab)</a>.
-          {" "}Unmodified stills under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> with <a href="/video-styles/credits.txt">additional credits</a>.
+          {" "}Gallery stills and cropped tunnel projections under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> with <a href="/video-styles/credits.txt">additional credits</a>.
           {" "}Mascot Screencast illustration by Dodo Agency.
         </footer>
         <dialog className="film-modal" ref={dialog} aria-label="Style preview"
