@@ -14,9 +14,21 @@ export default function VideosPage() {
       <PageHero art="studio" eyebrow="Dodo animation studio" title="Animated videos"
         description={<>
           I create animated videos for businesses. Bring a rough idea or a finished script and I’ll turn it into a storyboard, then animate and edit the final cut.
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-6">
             <ButtonLink href="/contact?service=animated-video#inquiry">Request a video</ButtonLink>
-            {videos.channelUrl && <ButtonLink href={videos.channelUrl} external variant="ghost">My YouTube channel</ButtonLink>}
+            <a href={videos.channel.url} target="_blank" rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 text-fg">
+              <svg aria-hidden="true" width="36" height="26" viewBox="0 0 36 26">
+                <rect width="36" height="26" rx="7" fill="#f03" />
+                <path d="M15 7.5 25 13 15 18.5Z" fill="white" />
+              </svg>
+              <span>
+                <span className="block text-base font-bold group-hover:underline">
+                  {videos.channel.name} <span className="sr-only">on YouTube</span>↗
+                </span>
+                <span className="block text-sm">Made by Dodo Agency</span>
+              </span>
+            </a>
           </div>
         </>}
       />
